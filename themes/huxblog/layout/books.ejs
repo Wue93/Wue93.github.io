@@ -72,21 +72,14 @@ layout: layout
 
                         <div class="featured-list-grid">
                             <% featuredLists.forEach(function(list){ %>
-                                <%
-                                    var bannerBooks = list.bannerBooks ? list.bannerBooks.map(function(id){
-                                        return list.books.find(function(book){ return book.douban_id === id; });
-                                    }) : list.books.slice(0, 2);
-                                %>
                                 <a class="featured-list-banner featured-list-banner--<%= list.slug %>" href="<%= url_for('books/' + list.slug + '/') %>">
-                                    <div class="featured-list-art" aria-hidden="true">
-                                        <% bannerBooks.reverse().forEach(function(book){ %>
-                                            <% if(book && book.cover) { %>
-                                                <img src="<%= resolveBookCover(book.cover) %>" alt="">
-                                            <% } %>
-                                        <% }) %>
+                                    <div class="featured-list-content">
+                                        <h3><%= list.title %></h3>
+                                        <span class="featured-list-arrow" aria-hidden="true">&rarr;</span>
                                     </div>
-                                    <h3><%= list.title %></h3>
-                                    <span class="featured-list-arrow" aria-hidden="true">&rarr;</span>
+                                    <% if(list.bannerArt) { %>
+                                        <img class="featured-list-art" src="<%= url_for(list.bannerArt) %>" alt="" decoding="async">
+                                    <% } %>
                                 </a>
                             <% }) %>
                         </div>
