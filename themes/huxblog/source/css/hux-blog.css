@@ -2351,14 +2351,10 @@ img::-moz-selection {
 }
 @media only screen and (min-width: 992px) {
   .books-with-sidebar {
-    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 220px;
     column-gap: 30px;
   }
-  .books-main {
-    grid-area: 1 / 2;
-  }
   .books-sidebar.sidebar-container {
-    grid-area: 1 / 1;
     align-self: start;
     padding-top: 36px;
     border-top: 0;
@@ -2366,7 +2362,7 @@ img::-moz-selection {
 }
 @media only screen and (min-width: 1200px) {
   .books-with-sidebar {
-    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 240px;
     column-gap: 40px;
   }
 }
