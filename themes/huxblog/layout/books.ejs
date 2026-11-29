@@ -34,8 +34,8 @@ layout: layout
 
 <!-- Main Content -->
 <div class="container">
-    <div class="row">
-        <div class="col-lg-10 col-lg-offset-1 col-md-10 col-md-offset-1">
+    <div class="books-with-sidebar">
+        <main class="books-main">
             <section class="books-page">
                 <% if(bookData.preview) { %>
                     <div class="books-preview-note">版式预览：当前书目和封面为示例数据</div>
@@ -46,42 +46,24 @@ layout: layout
                 <% } %>
 
                 <% if(featuredLists.length) { %>
-                    <section class="books-featured" aria-labelledby="books-featured-title">
+                    <section class="books-featured" id="featured-books" aria-labelledby="books-featured-title">
                         <div class="books-featured-heading">
                             <h2 id="books-featured-title">主题书单</h2>
                         </div>
 
                         <div class="featured-list-grid">
                             <% featuredLists.forEach(function(list){ %>
-                                <section class="featured-list">
-                                    <div class="featured-list-heading">
-                                        <h3><%= list.title %></h3>
-                                        <% if(list.note) { %>
-                                            <p><%= list.note %></p>
-                                        <% } %>
-                                    </div>
-
-                                    <div class="featured-book-grid">
-                                        <% (list.books || []).forEach(function(book){ %>
-                                            <article class="featured-book">
-                                                <% if(book.cover) { %>
-                                                    <img class="featured-book-cover" src="<%= resolveBookCover(book.cover) %>" alt="《<%= book.title %>》封面">
-                                                <% } else { %>
-                                                    <div class="featured-book-cover book-cover-fallback" style="--book-color: <%= book.color || '#7FA296' %>;">
-                                                        <span class="book-cover-title"><%= book.title %></span>
-                                                    </div>
-                                                <% } %>
-                                                <h4>
-                                                    <% if(book.link) { %>
-                                                        <a href="<%= book.link %>" target="_blank" rel="noopener"><%= book.title %></a>
-                                                    <% } else { %>
-                                                        <%= book.title %>
-                                                    <% } %>
-                                                </h4>
-                                            </article>
+                                <a class="featured-list-banner featured-list-banner--<%= list.slug %>" href="<%= url_for('books/' + list.slug + '/') %>">
+                                    <div class="featured-list-art" aria-hidden="true">
+                                        <% list.books.slice(0, 2).reverse().forEach(function(book){ %>
+                                            <% if(book.cover) { %>
+                                                <img src="<%= resolveBookCover(book.cover) %>" alt="">
+                                            <% } %>
                                         <% }) %>
                                     </div>
-                                </section>
+                                    <h3><%= list.title %></h3>
+                                    <span class="featured-list-arrow" aria-hidden="true">&rarr;</span>
+                                </a>
                             <% }) %>
                         </div>
                     </section>
@@ -130,6 +112,7 @@ layout: layout
                     </section>
                 <% }) %>
             </section>
-        </div>
+        </main>
+        <%- partial('_partial/books-sidebar') %>
     </div>
 </div>

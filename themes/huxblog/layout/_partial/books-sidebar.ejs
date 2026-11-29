@@ -1,0 +1,20 @@
+<%
+    var readingTag = site.tags.findOne({ name: '阅读与书影' });
+    var readingPosts = readingTag ? readingTag.posts.sort('date', -1).limit(6).toArray() : [];
+%>
+<aside class="books-sidebar sidebar-container" aria-label="阅读与书影文章和标签">
+    <% if (readingPosts.length) { %>
+        <section class="books-reading-posts" aria-labelledby="books-reading-title">
+            <h2 id="books-reading-title">阅读与书影</h2>
+            <ul>
+                <% readingPosts.forEach(function(post){ %>
+                    <li><a href="<%= url_for(post.path) %>"><%= post.title %></a></li>
+                <% }) %>
+            </ul>
+            <% if (readingTag.length > readingPosts.length) { %>
+                <a class="books-reading-more" href="<%= config.root %>tags/#<%= readingTag.name %>" aria-label="查看全部阅读与书影文章">查看全部 <span aria-hidden="true">&rarr;</span></a>
+            <% } %>
+        </section>
+    <% } %>
+    <%- partial('_partial/featured-tags') %>
+</aside>

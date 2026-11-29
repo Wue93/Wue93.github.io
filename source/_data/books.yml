@@ -1,5 +1,6 @@
 featuredLists:
-  - title: 曾改变我生活方式的十本书
+  - title: 30岁前曾改变我生活方式的十本书
+    slug: changed-my-life
     note: 这些书改变的不是观点，而是我安排生活、理解阶层、亲密关系与时间的方式。
     books:
       - title: 格调：社会等级与生活品味
@@ -52,7 +53,8 @@ featuredLists:
         link: 'https://book.douban.com/subject/30161884/'
         cover: /img/books/30161884.jpg
         douban_id: '30161884'
-  - title: 曾让我醍醐灌顶的十本书
+  - title: 30岁前曾让我醍醐灌顶的十本书
+    slug: opened-my-eyes
     note: 它们像一些迟来的解释，把许多原本模糊的不适、困惑和愤怒照亮了。
     books:
       - title: 厌女

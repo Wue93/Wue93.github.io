@@ -1,0 +1,58 @@
+---
+layout: layout
+---
+
+<%
+    var lists = (site.data.books || {}).featuredLists || [];
+    var list = lists.find(function(item){ return item.slug === page.book_list; });
+    page.title = list.title;
+%>
+
+<header class="intro-header inner-hero" style="background-image: url('<%= url_for('img/background.jpg') %>')">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-10 col-md-offset-1">
+                <div class="site-heading featured-list-hero">
+                    <h1><%= list.title %></h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <div class="books-with-sidebar">
+        <main class="books-main">
+            <div class="books-page">
+                <% if (list.note) { %>
+                    <p class="books-intro"><%= list.note %></p>
+                <% } %>
+                <div class="featured-book-grid">
+                    <% list.books.forEach(function(book){ %>
+                        <article class="book-card">
+                            <% if (book.cover) { %>
+                                <img class="book-cover" src="<%= url_for(book.cover) %>" alt="《<%= book.title %>》封面">
+                            <% } else { %>
+                                <div class="book-cover book-cover-fallback" style="--book-color: <%= book.color || '#7FA296' %>;">
+                                    <span class="book-cover-title"><%= book.title %></span>
+                                </div>
+                            <% } %>
+                            <h2 class="featured-book-title">
+                                <% if (book.link) { %>
+                                    <a href="<%= book.link %>" target="_blank" rel="noopener"><%= book.title %></a>
+                                <% } else { %>
+                                    <%= book.title %>
+                                <% } %>
+                            </h2>
+                            <p><%= book.author %></p>
+                        </article>
+                    <% }) %>
+                </div>
+                <div class="featured-list-footer">
+                    <a class="featured-list-back" href="<%= url_for('books/') %>#featured-books"><span aria-hidden="true">&larr;</span> 回到书单</a>
+                </div>
+            </div>
+        </main>
+        <%- partial('_partial/books-sidebar') %>
+    </div>
+</div>
