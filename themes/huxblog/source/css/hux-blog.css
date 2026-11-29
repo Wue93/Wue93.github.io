@@ -98,7 +98,8 @@
   outline-offset: 3px;
 }
 .sidebar-books-covers {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 72px));
   justify-content: center;
   gap: 8px;
   padding: 16px 14px;
@@ -106,7 +107,7 @@
 }
 .sidebar-books-covers img {
   display: block;
-  width: min(86px, calc((100% - 16px) / 3));
+  width: 100%;
   aspect-ratio: 2 / 3;
   border-radius: 2px;
   object-fit: cover;

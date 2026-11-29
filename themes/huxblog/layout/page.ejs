@@ -260,12 +260,13 @@ function resolveHeaderImage(image) {
 
                 <%
                     var bookYears = (site.data.books || {}).years || [];
-                    var latestBookYear = bookYears.reduce(function(latest, entry){
-                        return !latest || entry.year > latest.year ? entry : latest;
-                    }, null);
-                    var recentBooks = latestBookYear ? (latestBookYear.books || []).filter(function(book){
+                    var recentBooks = bookYears.slice().sort(function(a, b){
+                        return b.year - a.year;
+                    }).flatMap(function(entry){
+                        return (entry.books || []).slice().reverse();
+                    }).filter(function(book){
                         return book.cover;
-                    }).slice(-3).reverse() : [];
+                    }).slice(0, 8);
                 %>
                 <section class="sidebar-books" aria-labelledby="sidebar-books-heading">
                     <h5 id="sidebar-books-heading">BOOKS</h5>
