@@ -8,6 +8,7 @@ function openLinkedTag() {
 
     if (id === '阅读与书影') id = '阅读与思考';
     if (id === '产品营销' || id === '内容营销') id = '营销实践';
+    if (id === '城市与生活') id = '城市与地方';
     const entry = document.getElementById(id);
     if (!entry || !entry.matches('details.tag-index-entry')) return;
 
