@@ -6,7 +6,7 @@ categories:
 date: 2022-04-23 23:08:42
 tags:
   - 产品营销
-  - 阅读与书影
+  - 阅读与思考
 ---
 
 <div align="center"> <img src=fig1.png width=105% /> </div>

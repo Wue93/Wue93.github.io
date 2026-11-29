@@ -6,6 +6,7 @@ function openLinkedTag() {
         return;
     }
 
+    if (id === '阅读与书影') id = '阅读与思考';
     const entry = document.getElementById(id);
     if (!entry || !entry.matches('details.tag-index-entry')) return;
 
