@@ -98,6 +98,7 @@ skip_render:
   - bistro/*.css
   - bistro/*.js
   - little-nest/index.html
+  - 2026/11/29/shiwai-reading-salon/index.html
 
 # Writing
 new_post_name: :title.md # File name of new posts
