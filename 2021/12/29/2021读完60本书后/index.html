@@ -25,7 +25,7 @@
 
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/css/hux-blog.css?v=20261129-13">
+    <link rel="stylesheet" href="/css/hux-blog.css?v=20261129-14">
 
     <!-- Pygments Highlight CSS -->
     
@@ -149,9 +149,9 @@
                 <div class="post-heading">
                     <div class="tags">
                         
-                          <a class="tag" href="/tags/#阅读与书影" title="阅读与书影">阅读与书影</a>
-                        
                           <a class="tag" href="/tags/#自我秩序" title="自我秩序">自我秩序</a>
+                        
+                          <a class="tag" href="/tags/#阅读与思考" title="阅读与思考">阅读与思考</a>
                         
                     </div>
                     <h1>2021读完60本书后，我在想些什么</h1>
@@ -314,9 +314,9 @@
                     <h5><a href="/tags/">FEATURED TAGS</a></h5>
                     <div class="tags">
                        
-                          <a class="tag" href="/tags/#阅读与书影" title="阅读与书影">阅读与书影</a>
-                        
                           <a class="tag" href="/tags/#自我秩序" title="自我秩序">自我秩序</a>
+                        
+                          <a class="tag" href="/tags/#阅读与思考" title="阅读与思考">阅读与思考</a>
                         
                     </div>
                 </section>
@@ -501,6 +501,21 @@
 <img src="https://Wue93.github.io/img/shiwai.jpg" width="0" height="0" />
 <!-- Migrate from head to bottom, no longer block render and still work -->
 
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        tex2jax: {
+            inlineMath: [ ["$","$"], ["\\(","\\)"] ],
+            skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+            processEscapes: true
+        }
+    });
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax();
+        for (var i = 0; i < all.length; ++i)
+            all[i].SourceElement().parentNode.className += ' has-jax';
+    });
+</script>
+<script src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 </body>
 
 </html>
