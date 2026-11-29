@@ -25,28 +25,28 @@ layout: layout
                     {
                         title: '自我与关系',
                         note: '关于成长、原生家庭，以及如何与自己和他人相处。',
-                        posts: ['我身上的三个她', '我的母亲'],
+                        posts: ['33岁，我设立了一个奖学金', '我的母亲', '我身上的三个她'],
                         image: { post: '我身上的三个她', file: '01.jpg', alt: '傍晚站在露台上的人物' },
                         tags: ['自我秩序', '家庭关系']
                     },
                     {
                         title: '城市与日常',
                         note: '在生活、散步和旅行中，留意城市如何塑造我们的日常。',
-                        posts: ['30岁', '欧洲十日：那些不必赶路的时刻'],
+                        posts: ['30岁', '欧洲十日：那些不必赶路的时刻', '看不见的城市'],
                         image: { post: '欧洲十日：那些不必赶路的时刻', file: '03.jpg', alt: '巴黎街头建筑的蓝色门窗' },
                         tags: ['城市与生活']
                     },
                     {
                         title: '阅读与书影',
                         note: '记下那些让我重新理解生活的书和电影。',
-                        posts: ['2024上半年读的几本书和电影', '2025年度书影总结'],
+                        posts: ['生活的减法游戏', '任凭这个暴力的世界击败自己', '2025年度书影总结'],
                         image: { post: '2025年度书影总结', file: '2025-12-20T192756.png', alt: '《巴黎夏日》剧照中的摩托车与街道' },
                         tags: ['阅读与书影', '电影与音乐']
                     },
                     {
                         title: '职业与商业',
                         note: '写职业选择、产品与商业，也观察 AI 如何改变我们工作的方式。',
-                        posts: ['28岁那年', '一双手半个参谋'],
+                        posts: ['一双手半个参谋', 'PMM（产品市场）的三角进击法', '从不得不到我选择'],
                         image: { post: '一双手半个参谋', file: '2026-05-23-162457-1.jpg', alt: 'Codexmaxxing 插图' },
                         tags: ['职业选择', '商业思考', 'AI思考', '产品营销', '内容营销']
                     }
@@ -62,7 +62,8 @@ layout: layout
                     return tag;
                 }).sort(sortTagsByPostCount);
             %>
-            <section class="tag-topic-nav" aria-label="写作主题">
+            <section class="tag-topic-nav" aria-labelledby="tag-topics-title">
+                <h2 class="tag-index-title" id="tag-topics-title">写作主题</h2>
                 <% tagGroups.forEach(function(group){ %>
                     <% var imagePost = site.posts.findOne({ source: '_posts/' + group.image.post + '.md' }); %>
                     <div class="tag-topic-group">
@@ -71,7 +72,7 @@ layout: layout
                                 <img src="<%= url_for(imagePost.path.replace(/\/?$/, '/') + group.image.file) %>" alt="<%= group.image.alt %>" decoding="async">
                             </a>
                         <% } %>
-                        <h2><%= group.title %></h2>
+                        <h3><%= group.title %></h3>
                         <p class="tag-topic-note"><%= group.note %></p>
                         <ul class="tag-topic-posts">
                             <% group.posts.forEach(function(name){ %>
