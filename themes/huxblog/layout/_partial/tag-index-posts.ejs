@@ -1,0 +1,15 @@
+<ul class="tag-index-posts">
+    <% posts.forEach(function(post){ %>
+        <li>
+            <a href="<%= url_for(post.path) %>">
+                <span>
+                    <%= post.title || 'Untitled' %>
+                    <% if (post.subtitle) { %>
+                        <span class="tag-index-subtitle"><%= post.subtitle %></span>
+                    <% } %>
+                </span>
+                <time datetime="<%= post.date.format('YYYY-MM-DD') %>"><%= post.date.format('YYYY-MM-DD') %></time>
+            </a>
+        </li>
+    <% }) %>
+</ul>

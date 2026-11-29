@@ -2012,9 +2012,18 @@ img::-moz-selection {
   outline: 2px solid #3f6b63;
   outline-offset: 3px;
 }
-.tag-topic-nav > .tag-index-title {
+.tag-topic-heading {
   grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
   margin-bottom: 14px;
+}
+.tag-topic-heading a {
+  color: #31594e;
+  font-size: 14px;
+  font-weight: 600;
 }
 .tag-topic-group h3 {
   margin: 0 0 6px;
@@ -2062,8 +2071,102 @@ img::-moz-selection {
   margin: 0;
   font-size: 21px;
 }
-#tag_cloud sup {
+.tag-index-list {
+  margin: 16px 0 36px;
+  border-top: 1px solid #dfe8e3;
+}
+#tag-index-title {
+  scroll-margin-top: 72px;
+}
+.tag-index-entry {
+  border-bottom: 1px solid #dfe8e3;
+  scroll-margin-top: 72px;
+}
+.tag-index-entry > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 12px;
+  align-items: center;
+  gap: 14px;
+  min-height: 46px;
+  padding: 10px 12px;
+  list-style: none;
+  cursor: pointer;
+}
+.tag-index-entry > summary::-webkit-details-marker {
+  display: none;
+}
+.tag-index-entry[open] > summary,
+.tag-index-entry > summary:hover {
+  background: #f1f6f3;
+}
+.tag-index-entry > summary:focus-visible {
+  outline: 2px solid #3f6b63;
+  outline-offset: -2px;
+}
+.tag-index-name {
+  color: #31594e;
+  font-size: 16px;
+  font-weight: 700;
+}
+.tag-index-count,
+.tag-index-posts time,
+.tag-index-subtitle {
+  color: #626c68;
+  font-size: 12px;
+}
+.tag-index-count,
+.tag-index-posts time {
+  font-variant-numeric: tabular-nums;
+}
+.tag-index-chevron {
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid #537267;
+  border-bottom: 2px solid #537267;
+  transform: rotate(45deg);
+}
+.tag-index-entry[open] .tag-index-chevron {
+  transform: rotate(225deg);
+}
+.tag-index-posts {
+  margin: 0;
+  padding: 0 12px;
+  list-style: none;
+}
+.tag-index-posts li + li {
+  border-top: 1px solid #edf1f0;
+}
+.tag-index-posts a {
+  display: grid;
+  gap: 2px 16px;
+  padding: 10px 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.tag-index-subtitle {
+  display: block;
+  margin-top: 3px;
+}
+.tag-index-more {
+  border-top: 1px solid #edf1f0;
+}
+.tag-index-more > summary {
+  min-height: 44px;
+  padding: 11px 12px;
+  color: #31594e;
+  font-size: 14px;
   font-weight: 600;
+  cursor: pointer;
+}
+.tag-index-more:not([open]) .tag-more-collapse,
+.tag-index-more[open] .tag-more-expand {
+  display: none;
+}
+@media only screen and (min-width: 640px) {
+  .tag-index-posts a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+  }
 }
 #tag_cloud a,
 #tag_cloud .tag {

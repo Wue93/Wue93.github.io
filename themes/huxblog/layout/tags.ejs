@@ -63,7 +63,10 @@ layout: layout
                 }).sort(sortTagsByPostCount);
             %>
             <section class="tag-topic-nav" aria-labelledby="tag-topics-title">
-                <h2 class="tag-index-title" id="tag-topics-title">写作主题</h2>
+                <div class="tag-topic-heading">
+                    <h2 class="tag-index-title" id="tag-topics-title">写作主题</h2>
+                    <a href="#tag-index-title">全部标签 <span aria-hidden="true">&darr;</span></a>
+                </div>
                 <% tagGroups.forEach(function(group){ %>
                     <% var imagePost = site.posts.findOne({ source: '_posts/' + group.image.post + '.md' }); %>
                     <div class="tag-topic-group">
@@ -93,44 +96,32 @@ layout: layout
                 <% }) %>
             </section>
 
-            <h2 class="tag-index-title">全部标签</h2>
-            <div id='tag_cloud' class="tags">
-                <% sortedTags.map(function(tag){  %>
-                    <a href="#<%= tag.name %>" rel="<%= tag.length %>"><%= tag.name %> <sup><%= tag.length %></sup></a>
-                <% }) %>
-            </div>
-
-            <!-- 标签列表 -->
-
-            <div class="tag-post-list">
-                <% sortedTags.map(function(tag){  %>
-                <div class="one-tag-list">
-                    <span class="fa fa-tag listing-seperator" id="<%= tag.name %>">
-                        <span class="tag-text"><%= tag.name %></span>
-                    </span>
-                    <% tag.posts.sort('date', -1).forEach(function(post){  %>
-                      <!-- <li class="listing-item">
-                      <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
-                      <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
-                      </li> -->
-                     <div class="post-preview">
-                         <a href="<%- config.root %><%- post.path %>">
-                            <h2 class="post-title">
-                                <%- post.title || "Untitled" %>
-                            </h2>
-                            <% if (post.subtitle && post.subtitle.length) { %>
-                                <h3 class="post-subtitle">
-                                    <%- post.subtitle %>
-                                </h3>
+            <section class="tag-index" aria-labelledby="tag-index-title">
+                <h2 class="tag-index-title" id="tag-index-title">全部标签</h2>
+                <div class="tag-index-list">
+                    <% sortedTags.forEach(function(tag){ %>
+                        <% var posts = tag.posts.sort('date', -1).toArray(); %>
+                        <details class="tag-index-entry" name="tag-articles" id="<%= tag.name %>">
+                            <summary>
+                                <span class="tag-index-name"><%= tag.name %></span>
+                                <span class="tag-index-count"><%= tag.length %> 篇</span>
+                                <span class="tag-index-chevron" aria-hidden="true"></span>
+                            </summary>
+                            <%- partial('_partial/tag-index-posts', { posts: posts.slice(0, 8) }) %>
+                            <% if (posts.length > 8) { %>
+                                <details class="tag-index-more">
+                                    <summary>
+                                        <span class="tag-more-expand">查看剩余 <%= posts.length - 8 %> 篇</span>
+                                        <span class="tag-more-collapse">收起其余文章</span>
+                                    </summary>
+                                    <%- partial('_partial/tag-index-posts', { posts: posts.slice(8) }) %>
+                                </details>
                             <% } %>
-                        </a>
-                        <!-- <p class="post-meta">{{ post.date | date:"%Y-%m-%d" }}</p> -->
-                    </div>
-                    <hr>
+                        </details>
                     <% }) %>
                 </div>
-                <% }) %>
-            </div>
+            </section>
+            <script defer src="<%= url_for('js/tag-index.js') %>?v=<%= config.asset_version %>"></script>
 
 
         </div>
