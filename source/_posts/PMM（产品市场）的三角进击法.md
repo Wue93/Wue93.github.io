@@ -4,7 +4,7 @@ date: 2021-11-03 20:58:22
 categories:
     - Work
 tags:
-  - 产品营销
+  - 营销实践
   - 商业思考
 author: Ylva
 catalog: true

@@ -4,7 +4,7 @@ date: 2021-12-01 20:15:27
 categories:
     - Work
 tags:
-  - 产品营销
+  - 营销实践
   - 职业选择
 author: Ylva
 catalog: true
