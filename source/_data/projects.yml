@@ -19,6 +19,7 @@ experiments:
 offline:
   - title: 波伏瓦奖学金
     date: '2026-11-08'
+    period: '2026-2028'
     type: 线下实践
     description: 为小镇初中女生设立的奖学金。希望在她们认识世界、想象未来的时候，多一份肯定，也多看见一些可能。
     preview: /2026/11/08/33岁，我设立了一个奖学金/04.jpg
