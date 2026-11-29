@@ -2162,7 +2162,16 @@ img::-moz-selection {
 .tag-index-more[open] .tag-more-expand {
   display: none;
 }
+.tag-index-date-full {
+  display: none;
+}
 @media only screen and (min-width: 640px) {
+  .tag-index-date-year {
+    display: none;
+  }
+  .tag-index-date-full {
+    display: inline;
+  }
   .tag-index-posts a {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: baseline;
