@@ -1,20 +1,30 @@
-intro: 这里收集了一些我做过的东西：关于产品营销、内容工作、AI 工作流，也关于我如何把思考变成可交付的作品。
 experiments:
   - title: 她的成长地图
-    theme: atlas
     type: 互动地图 / V1.0.0
-    description: 在没有标准答案的人生里，读书、散步、成长。
-    audience: 年龄告诉你走了多远，困惑决定你从哪里出发。
+    description: 从一个成长中的困惑出发，沿着七个人生主题找书。
+    preview: /img/projects/atlas.webp
+    previewAlt: 她的成长地图界面，显示七个人生主题及问题搜索入口
     link: /atlas-of-her-becoming/
     action: 进入地图
     sync_map: true
   - title: 随机招待所
-    theme: nest
     type: 互动体验 / V1.0.0
-    description: 为朋友小聚设计的随机体验菜单，把游戏、影音、饮食与限定隐藏体验编排成一场刚刚好的招待。
-    audience: 欢迎到访，招待一些刚刚好的快乐。
+    description: 为朋友小聚做的一张招待单，可以随机抽取游戏、影音和饮食体验。
+    preview: /img/projects/bistro-phones.webp
+    previewAlt: 随机招待所的两张手机界面，左侧是体验首页，右侧是今日招待单
     link: /bistro/
     action: 进入招待所
+offline:
+  - title: 波伏瓦奖学金
+    type: 2026 年发起
+    description: 为小镇初中女生设立的奖学金。希望在她们认识世界、想象未来的时候，多一份肯定，也多看见一些可能。
+    link: /2026/11/08/33岁，我设立了一个奖学金/
+    action: 阅读设立初衷
+  - title: 事外读书会
+    type: 2018–2020 · 合肥
+    description: 从一个阅读群开始，在合肥组织读书分享、青年午谈和文艺沙龙。
+    link: /2026/11/29/shiwai-reading-salon/
+    action: 阅读项目回顾
 products:
   - title: 产品营销强壮手册
     type: 小报童 / 专栏 / 手册

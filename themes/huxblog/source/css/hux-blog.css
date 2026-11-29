@@ -2302,72 +2302,35 @@ img::-moz-selection {
   background: #fbfcfc;
   box-shadow: 0 8px 20px rgba(64, 64, 64, 0.06);
 }
-.project-card--atlas {
-  position: relative;
+.projects-experiments .project-card--preview {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
   overflow: hidden;
-  border-color: rgba(63, 107, 99, 0.25);
-  background:
-    radial-gradient(circle at 86% 22%, rgba(200, 216, 181, 0.72), transparent 24%),
-    radial-gradient(circle at 74% 78%, rgba(223, 191, 143, 0.55), transparent 25%),
-    linear-gradient(135deg, #f6f3ea, #edf4f0);
+  padding: 0;
+  box-shadow: none;
 }
-.project-card--atlas::after {
-  position: absolute;
-  top: -54px;
-  right: -38px;
-  width: 170px;
-  height: 170px;
-  border: 1px dashed rgba(63, 107, 99, 0.18);
-  border-radius: 48% 52% 42% 58%;
-  content: "";
-  pointer-events: none;
+.project-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #edf1f0;
 }
-.project-card--atlas .project-card-main,
-.project-card--atlas .project-actions {
-  position: relative;
-  z-index: 1;
+.project-card--preview .project-card-main {
+  padding: 16px 18px 12px;
 }
-.project-card--nest {
-  position: relative;
-  overflow: hidden;
-  border-color: rgba(152, 77, 89, 0.2);
-  background:
-    radial-gradient(circle at 88% 18%, rgba(232, 199, 193, 0.58), transparent 27%),
-    radial-gradient(circle at 76% 86%, rgba(200, 146, 63, 0.17), transparent 28%),
-    linear-gradient(135deg, #fffaf0, #f8ece5);
+.project-card--preview .project-actions {
+  justify-content: flex-start;
+  margin-top: auto;
+  padding: 0 18px 18px;
 }
-.project-card--nest::after {
-  position: absolute;
-  top: -58px;
-  right: -42px;
-  width: 176px;
-  height: 176px;
-  border: 1px dashed rgba(152, 77, 89, 0.16);
-  border-radius: 52% 48% 58% 42%;
-  content: "";
-  pointer-events: none;
-  transform: rotate(8deg);
-}
-.project-card--nest .project-card-main,
-.project-card--nest .project-actions {
-  position: relative;
-  z-index: 1;
-}
-.project-card--nest .project-kicker {
-  color: #984d59;
-}
-.project-card--nest .project-audience {
-  color: #8b6261;
-  font-family: Georgia, "Songti SC", serif;
-}
-.project-card--nest .project-action-primary {
-  border-color: #984d59;
-  background: #984d59;
-}
-.project-card--nest .project-action-primary:hover,
-.project-card--nest .project-action-primary:focus {
-  border-color: #7b3843;
-  background: #7b3843;
+@media only screen and (min-width: 768px) {
+  .projects-experiments .project-card-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .projects-experiments {
   margin-bottom: 48px;
@@ -2661,6 +2624,21 @@ img::-moz-selection {
   color: #626c68;
   font-size: 12px;
 }
+@media only screen and (max-width: 599px) {
+  .books-recent-list {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 84%;
+    overflow-x: auto;
+    padding: 4px;
+    scroll-padding-inline: 4px;
+    scroll-snap-type: x mandatory;
+  }
+  .books-recent-list > li {
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+}
 @media only screen and (min-width: 600px) {
   .books-recent-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2681,6 +2659,26 @@ img::-moz-selection {
   color: #404040;
   font-size: 24px;
   line-height: 1.25;
+}
+.books-featured-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+}
+.books-featured-heading h2 {
+  margin: 0;
+}
+.books-atlas-link {
+  color: #31594e;
+  font-size: 13px;
+  font-weight: 600;
+}
+.books-atlas-link:hover,
+.books-atlas-link:focus {
+  color: #31594e;
+  text-decoration: underline;
 }
 #featured-books {
   scroll-margin-top: 82px;

@@ -18,6 +18,7 @@ layout: layout
 <%
     var projectData = site.data.projects || {};
     var experiments = projectData.experiments || [];
+    var offline = projectData.offline || [];
     var products = projectData.products || [];
     var podcast = projectData.podcast || {};
     var episodes = podcast.episodes || [];
@@ -45,19 +46,42 @@ layout: layout
 
                         <div class="project-card-list">
                             <% experiments.forEach(function(project){ %>
-                                <article class="project-card<% if(project.theme) { %> project-card--<%= project.theme %><% } %>"<% if(project.sync_map) { %> data-map-sync data-map-url="<%= projectLink(project.link) %>"<% } %>>
+                                <article class="project-card project-card--preview"<% if(project.sync_map) { %> data-map-sync data-map-url="<%= projectLink(project.link) %>"<% } %>>
+                                    <% if (project.preview) { %>
+                                        <img class="project-preview" src="<%= projectLink(project.preview) %>" alt="<%= project.previewAlt %>" width="960" height="540" decoding="async">
+                                    <% } %>
                                     <div class="project-card-main">
                                         <% if(project.type) { %>
                                             <span class="project-kicker"<% if(project.sync_map) { %> data-map-version<% } %>><%= project.type %></span>
                                         <% } %>
                                         <h3<% if(project.sync_map) { %> data-map-title<% } %>><%= project.title %></h3>
                                         <p class="project-description"><%= project.description %></p>
-                                        <% if(project.audience) { %>
-                                            <p class="project-audience"><%= project.audience %></p>
-                                        <% } %>
                                     </div>
                                     <div class="project-actions">
                                         <a class="project-action-primary" href="<%= projectLink(project.link) %>"><%= project.action || "查看项目" %></a>
+                                    </div>
+                                </article>
+                            <% }) %>
+                        </div>
+                    </section>
+                <% } %>
+
+                <% if(offline.length) { %>
+                    <section class="projects-section" aria-labelledby="projects-offline-title">
+                        <div class="projects-section-heading">
+                            <h2 id="projects-offline-title">线下实践</h2>
+                        </div>
+
+                        <div class="project-card-list">
+                            <% offline.forEach(function(project){ %>
+                                <article class="project-card">
+                                    <div class="project-card-main">
+                                        <span class="project-kicker"><%= project.type %></span>
+                                        <h3><%= project.title %></h3>
+                                        <p class="project-description"><%= project.description %></p>
+                                    </div>
+                                    <div class="project-actions">
+                                        <a class="project-action-primary" href="<%= projectLink(project.link) %>"><%= project.action %></a>
                                     </div>
                                 </article>
                             <% }) %>
