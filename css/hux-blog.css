@@ -2012,7 +2012,11 @@ img::-moz-selection {
   outline: 2px solid #3f6b63;
   outline-offset: 3px;
 }
-.tag-topic-group h2 {
+.tag-topic-nav > .tag-index-title {
+  grid-column: 1 / -1;
+  margin-bottom: 14px;
+}
+.tag-topic-group h3 {
   margin: 0 0 6px;
   color: #404040;
   font-size: 21px;
