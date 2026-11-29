@@ -15,6 +15,9 @@ layout: layout
         if (/^(https?:|\/\/|\/)/.test(headerImage)) return headerImage;
         return config.root + headerImage;
     }
+    function postTagLink(tag) {
+        return config.root + (tag.name === '播客' ? 'projects/#projects-podcast-title' : 'tags/#' + tag.name);
+    }
     %>
     header.intro-header{
         background-image: url('<%= resolveHeaderImage(page["header-img"]) %>')
@@ -27,7 +30,7 @@ layout: layout
                 <div class="post-heading">
                     <div class="tags">
                         <% page.tags.forEach(function(tag){ %>
-                          <a class="tag" href="<%= config.root %>tags/#<%= tag.name %>" title="<%= tag.name %>"><%= tag.name %></a>
+                          <a class="tag" href="<%= postTagLink(tag) %>" title="<%= tag.name %>"><%= tag.name %></a>
                         <% }) %>
                     </div>
                     <h1><%= page.title %></h1>
@@ -179,7 +182,7 @@ layout: layout
                     <h5><a href="<%= config.root %>tags/">FEATURED TAGS</a></h5>
                     <div class="tags">
                        <% page.tags.forEach(function(tag){ %>
-                          <a class="tag" href="<%= config.root %>tags/#<%= tag.name %>" title="<%= tag.name %>"><%= tag.name %></a>
+                          <a class="tag" href="<%= postTagLink(tag) %>" title="<%= tag.name %>"><%= tag.name %></a>
                         <% }) %>
                     </div>
                 </section>

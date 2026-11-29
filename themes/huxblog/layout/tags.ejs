@@ -60,6 +60,8 @@ layout: layout
                 };
                 var sortedTags = site.tags.map(function(tag){
                     return tag;
+                }).filter(function(tag){
+                    return tag.name !== '播客';
                 }).sort(sortTagsByPostCount);
             %>
             <section class="tag-topic-nav" aria-labelledby="tag-topics-title">

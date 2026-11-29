@@ -8,7 +8,10 @@
                         <span class="tag-index-subtitle"><%= post.subtitle %></span>
                     <% } %>
                 </span>
-                <time datetime="<%= post.date.format('YYYY-MM-DD') %>"><%= post.date.format('YYYY-MM-DD') %></time>
+                <time datetime="<%= post.date.format('YYYY-MM-DD') %>">
+                    <span class="tag-index-date-year"><%= post.date.format('YYYY') %></span>
+                    <span class="tag-index-date-full"><%= post.date.format('YYYY-MM-DD') %></span>
+                </time>
             </a>
         </li>
     <% }) %>
