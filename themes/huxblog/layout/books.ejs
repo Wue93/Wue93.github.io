@@ -24,6 +24,8 @@ layout: layout
         return b.year - a.year;
     });
     var featuredLists = bookData.featuredLists || [];
+    var latestYear = years.find(function(group){ return group.books && group.books.length; });
+    var recentBooks = latestYear ? latestYear.books.slice(-4).reverse() : [];
     var navYears = years;
     var readingTag = site.tags.findOne({ name: '阅读与思考' });
     var readingByYear = {};
@@ -90,6 +92,30 @@ layout: layout
                     </section>
                 <% } %>
 
+                <% if (recentBooks.length) { %>
+                    <section class="books-recent" aria-labelledby="books-recent-title">
+                        <div class="books-recent-heading">
+                            <h2 id="books-recent-title">最新读过</h2>
+                            <a href="#books-<%= latestYear.year %>"><span data-reading-year="<%= latestYear.year %>"><%= latestYear.year %> 年书单</span> <span aria-hidden="true">&darr;</span></a>
+                        </div>
+                        <ul class="books-recent-list">
+                            <% recentBooks.forEach(function(book){ %>
+                                <li>
+                                    <a class="books-recent-card" href="<%= book.link || '#books-' + latestYear.year %>"<% if (book.link) { %> target="_blank" rel="noopener"<% } %>>
+                                        <% if (book.cover) { %>
+                                            <img src="<%= resolveBookCover(book.cover) %>" alt="" loading="lazy">
+                                        <% } %>
+                                        <span class="books-recent-info">
+                                            <strong><%= book.title %></strong>
+                                            <span><%= book.author %></span>
+                                        </span>
+                                    </a>
+                                </li>
+                            <% }) %>
+                        </ul>
+                    </section>
+                <% } %>
+
                 <div class="books-annual-heading">
                     <h2>年度书单</h2>
                 </div>
@@ -140,6 +166,15 @@ layout: layout
         <%- partial('_partial/books-sidebar') %>
     </div>
 </div>
+<% if (recentBooks.length) { %>
+    <script>
+        (function() {
+            const label = document.querySelector('[data-reading-year]');
+            const year = new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'Asia/Shanghai' }).format(new Date());
+            if (label.dataset.readingYear === year) label.textContent = '今年书单';
+        })();
+    </script>
+<% } %>
 <% if (years.some(function(year){ return (readingByYear[year.year] || []).length > 1; })) { %>
     <script defer src="<%= url_for('js/books-year-reading.js') %>?v=<%= config.asset_version %>"></script>
 <% } %>
