@@ -25,7 +25,7 @@
 
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/css/hux-blog.css?v=20261129-14">
+    <link rel="stylesheet" href="/css/hux-blog.css?v=20261129-15">
 
     <!-- Pygments Highlight CSS -->
     
@@ -199,6 +199,66 @@
                                 </a>
                             
                         </div>
+                    </section>
+                
+
+                
+                    <section class="books-recent" aria-labelledby="books-recent-title">
+                        <div class="books-recent-heading">
+                            <h2 id="books-recent-title">最新读过</h2>
+                            <a href="#books-2026"><span data-reading-year="2026">2026 年书单</span> <span aria-hidden="true">&darr;</span></a>
+                        </div>
+                        <ul class="books-recent-list">
+                            
+                                <li>
+                                    <a class="books-recent-card" href="https://book.douban.com/subject/36818389/" target="_blank" rel="noopener">
+                                        
+                                            <img src="/img/books/36818389.jpg" alt="" loading="lazy">
+                                        
+                                        <span class="books-recent-info">
+                                            <strong>初老的女人</strong>
+                                            <span>[日] 伊藤比吕美</span>
+                                        </span>
+                                    </a>
+                                </li>
+                            
+                                <li>
+                                    <a class="books-recent-card" href="https://book.douban.com/subject/34785073/" target="_blank" rel="noopener">
+                                        
+                                            <img src="/img/books/34785073.jpg" alt="" loading="lazy">
+                                        
+                                        <span class="books-recent-info">
+                                            <strong>有闲阶级论</strong>
+                                            <span>[美] 索尔斯坦·凡勃伦</span>
+                                        </span>
+                                    </a>
+                                </li>
+                            
+                                <li>
+                                    <a class="books-recent-card" href="https://book.douban.com/subject/38636018/" target="_blank" rel="noopener">
+                                        
+                                            <img src="/img/books/38636018.jpg" alt="" loading="lazy">
+                                        
+                                        <span class="books-recent-info">
+                                            <strong>拥抱的姿势</strong>
+                                            <span>[英] 德博拉·利维</span>
+                                        </span>
+                                    </a>
+                                </li>
+                            
+                                <li>
+                                    <a class="books-recent-card" href="https://book.douban.com/subject/35283340/" target="_blank" rel="noopener">
+                                        
+                                            <img src="/img/books/35283340.jpg" alt="" loading="lazy">
+                                        
+                                        <span class="books-recent-info">
+                                            <strong>为承认而斗争：社会冲突的道德语法</strong>
+                                            <span>[德] 阿克塞尔·霍耐特</span>
+                                        </span>
+                                    </a>
+                                </li>
+                            
+                        </ul>
                     </section>
                 
 
@@ -4466,7 +4526,16 @@
     </div>
 </div>
 
-    <script defer src="../js/books-year-reading.js?v=20261129-14"></script>
+    <script>
+        (function() {
+            const label = document.querySelector('[data-reading-year]');
+            const year = new Intl.DateTimeFormat('en', { year: 'numeric', timeZone: 'Asia/Shanghai' }).format(new Date());
+            if (label.dataset.readingYear === year) label.textContent = '今年书单';
+        })();
+    </script>
+
+
+    <script defer src="../js/books-year-reading.js?v=20261129-15"></script>
 
 
 
@@ -4555,6 +4624,21 @@
 <img src="https://Wue93.github.io/img/shiwai.jpg" width="0" height="0" />
 <!-- Migrate from head to bottom, no longer block render and still work -->
 
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        tex2jax: {
+            inlineMath: [ ["$","$"], ["\\(","\\)"] ],
+            skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+            processEscapes: true
+        }
+    });
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax();
+        for (var i = 0; i < all.length; ++i)
+            all[i].SourceElement().parentNode.className += ' has-jax';
+    });
+</script>
+<script src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 </body>
 
 </html>
