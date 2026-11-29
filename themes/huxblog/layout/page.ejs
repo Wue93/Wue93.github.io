@@ -168,7 +168,6 @@ function resolveHeaderImage(image) {
                         <% }%>
 
                         <a class="about-button" href="<%= config.root %>about/">关于我</a>
-                        <a class="about-button" href="<%= config.root %>books/">查看书单</a>
 
                         <!-- SNS Links -->
                         <ul class="list-inline">
@@ -257,6 +256,32 @@ function resolveHeaderImage(image) {
                             <% } %>
                         </ul>
                     </div>
+                </section>
+
+                <%
+                    var bookYears = (site.data.books || {}).years || [];
+                    var latestBookYear = bookYears.reduce(function(latest, entry){
+                        return !latest || entry.year > latest.year ? entry : latest;
+                    }, null);
+                    var recentBooks = latestBookYear ? (latestBookYear.books || []).filter(function(book){
+                        return book.cover;
+                    }).slice(-3).reverse() : [];
+                %>
+                <section class="sidebar-books" aria-labelledby="sidebar-books-heading">
+                    <h5 id="sidebar-books-heading">BOOKS</h5>
+                    <a class="sidebar-books-entry" href="<%= config.root %>books/">
+                        <% if (recentBooks.length) { %>
+                            <div class="sidebar-books-covers" aria-hidden="true">
+                                <% recentBooks.forEach(function(book){ %>
+                                    <img src="<%= url_for(book.cover) %>" alt="" loading="lazy">
+                                <% }) %>
+                            </div>
+                        <% } %>
+                        <span class="sidebar-books-action">
+                            查看书单
+                            <span aria-hidden="true">&rarr;</span>
+                        </span>
+                    </a>
                 </section>
 
                 <!-- Product Services -->

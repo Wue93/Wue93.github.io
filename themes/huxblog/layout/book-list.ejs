@@ -6,6 +6,19 @@ layout: layout
     var lists = (site.data.books || {}).featuredLists || [];
     var list = lists.find(function(item){ return item.slug === page.book_list; });
     page.title = list.title;
+    var relatedArticles = (list.relatedArticles || []).map(function(article){
+        return {
+            post: site.posts.findOne({ source: '_posts/' + article.post + '.md' }),
+            books: article.books.map(function(id){
+                return list.books.find(function(book){ return book.douban_id === id; });
+            }).filter(Boolean),
+            summary: article.summary
+        };
+    }).filter(function(article){
+        return article.post && article.books.length;
+    }).sort(function(a, b){
+        return b.post.date.valueOf() - a.post.date.valueOf();
+    });
 %>
 
 <header class="intro-header inner-hero" style="background-image: url('<%= url_for('img/background.jpg') %>')">
@@ -48,6 +61,25 @@ layout: layout
                         </article>
                     <% }) %>
                 </div>
+                <% if (relatedArticles.length) { %>
+                    <section class="book-list-reflections" aria-labelledby="book-list-reflections-title">
+                        <h2 id="book-list-reflections-title">相关思考</h2>
+                        <% relatedArticles.forEach(function(article){ %>
+                            <article>
+                                <a class="book-reflection-link" href="<%= url_for(article.post.path) %>">
+                                    <div class="book-reflection-copy">
+                                        <h3><%= article.post.title %></h3>
+                                        <p class="book-reflection-books"><%= article.books.map(function(book){ return '《' + book.title + '》'; }).join('、') %></p>
+                                        <p class="book-reflection-summary"><%= article.summary %></p>
+                                    </div>
+                                    <% if (article.books[0].cover) { %>
+                                        <img src="<%= url_for(article.books[0].cover) %>" alt="" loading="lazy">
+                                    <% } %>
+                                </a>
+                            </article>
+                        <% }) %>
+                    </section>
+                <% } %>
                 <div class="featured-list-footer">
                     <a class="featured-list-back" href="<%= url_for('books/') %>#featured-books"><span aria-hidden="true">&larr;</span> 回到书单</a>
                 </div>
