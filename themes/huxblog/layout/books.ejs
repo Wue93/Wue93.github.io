@@ -25,6 +25,22 @@ layout: layout
     });
     var featuredLists = bookData.featuredLists || [];
     var navYears = years;
+    var readingTag = site.tags.findOne({ name: '阅读与书影' });
+    var readingByYear = {};
+    var booksById = new Map();
+    years.forEach(function(group){
+        (group.books || []).forEach(function(book){
+            if (book.douban_id && book.cover && !booksById.has(book.douban_id)) {
+                booksById.set(book.douban_id, book);
+            }
+        });
+    });
+    if (readingTag) {
+        readingTag.posts.sort('date', -1).forEach(function(post){
+            var year = post.date.year();
+            (readingByYear[year] || (readingByYear[year] = [])).push(post);
+        });
+    }
     function resolveBookCover(cover) {
         if (!cover) return "";
         if (/^(https?:|\/\/|\/)/.test(cover)) return cover;
@@ -109,6 +125,9 @@ layout: layout
                                 </article>
                             <% }) %>
                         </div>
+                        <% if (readingByYear[yearGroup.year]) { %>
+                            <%- partial('_partial/books-year-reading', { year: yearGroup.year, posts: readingByYear[yearGroup.year], booksById: booksById }) %>
+                        <% } %>
                     </section>
                 <% }) %>
             </section>
@@ -116,3 +135,6 @@ layout: layout
         <%- partial('_partial/books-sidebar') %>
     </div>
 </div>
+<% if (years.some(function(year){ return (readingByYear[year.year] || []).length > 1; })) { %>
+    <script defer src="<%= url_for('js/books-year-reading.js') %>?v=<%= config.asset_version %>"></script>
+<% } %>

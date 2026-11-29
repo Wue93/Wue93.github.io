@@ -1,0 +1,43 @@
+<% var articleCovers = site.data.annual_reading_covers || {}; %>
+<section class="year-reading" aria-labelledby="year-reading-title-<%= year %>">
+    <div class="year-reading-heading">
+        <h4 id="year-reading-title-<%= year %>"><%= year %> 年 · 相关思考</h4>
+        <% if (posts.length > 1) { %>
+            <div class="year-reading-controls" hidden>
+                <span class="year-reading-count" aria-live="polite">1 / <%= posts.length %></span>
+                <button type="button" data-reading-step="-1" aria-controls="year-reading-<%= year %>" aria-label="上一篇"><span aria-hidden="true">&lsaquo;</span></button>
+                <button type="button" data-reading-step="1" aria-controls="year-reading-<%= year %>" aria-label="下一篇"><span aria-hidden="true">&rsaquo;</span></button>
+            </div>
+        <% } %>
+    </div>
+    <div class="year-reading-track" id="year-reading-<%= year %>">
+        <% posts.forEach(function(post){ %>
+            <%
+                var summary = strip_html(post.excerpt || post.content).replace(/\s+/g, ' ').trim();
+                var sourceName = post.source.replace(/^_posts\//, '').replace(/\.md$/, '');
+                var covers = (articleCovers[sourceName] || []).map(function(entry){
+                    if (typeof entry === 'string') return booksById.get(entry);
+                    return { title: entry.title, cover: post.path.replace(/\/?$/, '/') + entry.asset };
+                }).filter(Boolean).slice(0, 2);
+            %>
+            <a class="book-reflection-link year-reading-card" href="<%= url_for(post.path) %>">
+                <div class="book-reflection-copy">
+                    <h5><%= post.title %></h5>
+                    <time class="book-reflection-books" datetime="<%= post.date.format('YYYY-MM-DD') %>"><%= post.date.format('YYYY-MM-DD') %></time>
+                    <% if (summary) { %>
+                        <p class="book-reflection-summary"><%= truncate(summary, { length: 90, omission: '…' }) %></p>
+                    <% } %>
+                </div>
+                <% if (covers.length) { %>
+                    <div class="year-reading-covers">
+                        <% covers.forEach(function(book){ %>
+                            <img src="<%= url_for(book.cover) %>" alt="<%= book.title %> 封面" loading="lazy">
+                        <% }) %>
+                    </div>
+                <% } else { %>
+                    <span class="year-reading-arrow" aria-hidden="true">&rarr;</span>
+                <% } %>
+            </a>
+        <% }) %>
+    </div>
+</section>
