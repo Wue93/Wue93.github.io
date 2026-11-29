@@ -2601,6 +2601,106 @@ img::-moz-selection {
     font-size: 18px;
   }
 }
+.year-reading {
+  min-width: 0;
+  margin-top: 24px;
+}
+.year-reading-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-bottom: 10px;
+}
+.year-reading-heading h4 {
+  margin: 0;
+  color: #404040;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.year-reading-controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.year-reading-count {
+  min-width: 42px;
+  color: #5d6c65;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.year-reading-controls button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid #dfe8e3;
+  border-radius: 50%;
+  background: #fff;
+  color: #31594e;
+  font-size: 24px;
+  line-height: 1;
+}
+.year-reading-controls button:hover {
+  border-color: #7f9b91;
+  background: #f7faf8;
+}
+.year-reading-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+}
+.year-reading-track .year-reading-card {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  scroll-snap-align: start;
+}
+.year-reading-track .year-reading-card:focus-visible {
+  outline-offset: -3px;
+}
+.year-reading-card h5 {
+  margin: 0 0 5px;
+  color: #31594e;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.year-reading-card:hover h5 {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.year-reading-covers {
+  display: flex;
+  align-self: center;
+  gap: 6px;
+}
+.year-reading-covers img {
+  width: 34px;
+}
+@media only screen and (min-width: 400px) {
+  .year-reading-covers img {
+    width: 44px;
+  }
+}
+@media only screen and (min-width: 640px) {
+  .year-reading-covers {
+    gap: 10px;
+  }
+  .year-reading-covers img {
+    width: 66px;
+  }
+}
+.year-reading-arrow {
+  color: #31594e;
+  font-size: 17px;
+  line-height: 1.4;
+}
 .featured-list-footer {
   margin-top: 36px;
   text-align: center;
