@@ -3,14 +3,12 @@ layout: layout
 ---
 
 <!-- Page Header -->
-<header class="intro-header inner-hero" style="background-image: url('<%= config.root %><%= page["header-img"] || config["header-img"] %>')">
+<header class="intro-header inner-hero tags-hero" style="background-image: url('<%= config.root %><%= page["header-img"] || config["header-img"] %>')">
     <div class="container">
         <div class="row">
             <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1 ">
                 <div class="site-heading">
                     <h1><%= page.title || config.title %></h1>
-                    <!--<hr class="small">-->
-                    <span class="subheading"><%= page.description || config.subtitle || "" %></span>
                 </div>
             </div>
         </div>
@@ -23,10 +21,34 @@ layout: layout
         <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
             <%
                 var tagGroups = [
-                    { title: '职业与自我', tags: ['自我秩序', '职业选择', '家庭关系'] },
-                    { title: '商业与产品', tags: ['产品营销', '商业思考', '内容营销'] },
-                    { title: 'AI 与工作流', tags: ['AI思考'] },
-                    { title: '阅读与生活', tags: ['阅读与书影', '城市与生活', '播客'] }
+                    {
+                        title: '自我与关系',
+                        note: '关于成长、原生家庭，以及如何与自己和他人相处。',
+                        posts: ['我身上的三个她', '我的母亲'],
+                        image: { post: '我身上的三个她', file: '01.jpg', alt: '傍晚站在露台上的人物' },
+                        tags: ['自我秩序', '家庭关系']
+                    },
+                    {
+                        title: '城市与日常',
+                        note: '在生活、散步和旅行中，留意城市如何塑造我们的日常。',
+                        posts: ['30岁', '欧洲十日：那些不必赶路的时刻'],
+                        image: { post: '欧洲十日：那些不必赶路的时刻', file: '03.jpg', alt: '巴黎街头建筑的蓝色门窗' },
+                        tags: ['城市与生活']
+                    },
+                    {
+                        title: '阅读与书影',
+                        note: '记下那些让我重新理解生活的书和电影。',
+                        posts: ['2024上半年读的几本书和电影', '2025年度书影总结'],
+                        image: { post: '2025年度书影总结', file: '2025-12-20T192756.png', alt: '《巴黎夏日》剧照中的摩托车与街道' },
+                        tags: ['阅读与书影', '电影与音乐']
+                    },
+                    {
+                        title: '职业与商业',
+                        note: '写职业选择、产品与商业，也观察 AI 如何改变我们工作的方式。',
+                        posts: ['28岁那年', '一双手半个参谋'],
+                        image: { post: '一双手半个参谋', file: '2026-05-23-162457-1.jpg', alt: 'Codexmaxxing 插图' },
+                        tags: ['职业选择', '商业思考', 'AI思考', '产品营销', '内容营销']
+                    }
                 ];
                 var tagMap = {};
                 site.tags.map(function(tag){
@@ -39,10 +61,25 @@ layout: layout
                     return tag;
                 }).sort(sortTagsByPostCount);
             %>
-            <section class="tag-topic-nav">
+            <section class="tag-topic-nav" aria-label="写作主题">
                 <% tagGroups.forEach(function(group){ %>
+                    <% var imagePost = site.posts.findOne({ source: '_posts/' + group.image.post + '.md' }); %>
                     <div class="tag-topic-group">
+                        <% if (imagePost) { %>
+                            <a class="tag-topic-image" href="<%= url_for(imagePost.path) %>" aria-label="<%= imagePost.title %>">
+                                <img src="<%= url_for(imagePost.path.replace(/\/?$/, '/') + group.image.file) %>" alt="<%= group.image.alt %>" decoding="async">
+                            </a>
+                        <% } %>
                         <h2><%= group.title %></h2>
+                        <p class="tag-topic-note"><%= group.note %></p>
+                        <ul class="tag-topic-posts">
+                            <% group.posts.forEach(function(name){ %>
+                                <% var post = site.posts.findOne({ source: '_posts/' + name + '.md' }); %>
+                                <% if (post) { %>
+                                    <li><a href="<%= url_for(post.path) %>"><%= post.title %></a></li>
+                                <% } %>
+                            <% }) %>
+                        </ul>
                         <div class="tags">
                             <% group.tags.map(function(tagName){ return tagMap[tagName]; }).filter(function(tag){ return tag; }).sort(sortTagsByPostCount).forEach(function(tag){ %>
                                 <% if(tag) { %>
@@ -54,10 +91,10 @@ layout: layout
                 <% }) %>
             </section>
 
-            <!-- 标签云 -->
+            <h2 class="tag-index-title">全部标签</h2>
             <div id='tag_cloud' class="tags">
                 <% sortedTags.map(function(tag){  %>
-                    <a href="#<%= tag.name %>" title="<%= tag.name %>" rel="<%= tag.length %>"><%= tag.name %></a>
+                    <a href="#<%= tag.name %>" rel="<%= tag.length %>"><%= tag.name %> <sup><%= tag.length %></sup></a>
                 <% }) %>
             </div>
 
@@ -69,7 +106,7 @@ layout: layout
                     <span class="fa fa-tag listing-seperator" id="<%= tag.name %>">
                         <span class="tag-text"><%= tag.name %></span>
                     </span>
-                    <% tag.posts.map(function(post){  %>
+                    <% tag.posts.sort('date', -1).forEach(function(post){  %>
                       <!-- <li class="listing-item">
                       <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
                       <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>

@@ -19,7 +19,7 @@ permalink: :year/:month/:day/:title/
 
 # Site settings
 SEOTitle: Stay Out Space
-asset_version: 20261129-7
+asset_version: 20261129-9
 header-img: img/background.jpg
 email: 1149256261@qq.com
 description: "Wue's blog"
