@@ -1330,7 +1330,7 @@
                     <i class="fa fa-angle-double-right" aria-hidden="true"></i>
                     <a class="archive-post-link" href="/2020/02/11/新生活，是你将前往的荒野。/">
                         <span>
-                            新生活，是你将前往的荒野。
+                            新生活，是你将前往的荒野
                         </span>
                     </a>
                     <!-- <p class="post-meta">{{ post.date | date:"%Y-%m-%d" }}</p> -->
@@ -1408,7 +1408,7 @@
                     <i class="fa fa-angle-double-right" aria-hidden="true"></i>
                     <a class="archive-post-link" href="/2018/06/18/山川是不卷收的文章，日月为你掌灯伴读。/">
                         <span>
-                            山川是不卷收的文章，日月为你掌灯伴读。
+                            山川是不卷收的文章，日月为你掌灯伴读
                         </span>
                     </a>
                     <!-- <p class="post-meta">{{ post.date | date:"%Y-%m-%d" }}</p> -->
@@ -1438,7 +1438,7 @@
                     <i class="fa fa-angle-double-right" aria-hidden="true"></i>
                     <a class="archive-post-link" href="/2018/05/11/“世界不分内外的呀。这世界只有一个。”/">
                         <span>
-                            “世界不分内外的呀。这世界只有一个。”
+                            “世界不分内外的呀。这世界只有一个”
                         </span>
                     </a>
                     <!-- <p class="post-meta">{{ post.date | date:"%Y-%m-%d" }}</p> -->
@@ -1453,7 +1453,7 @@
                     <i class="fa fa-angle-double-right" aria-hidden="true"></i>
                     <a class="archive-post-link" href="/2018/05/02/“你一个人，从今天就可以开始是‘书店’。”/">
                         <span>
-                            “你一个人，从今天就可以开始是‘书店’。”
+                            “你一个人，从今天就可以开始是‘书店’”
                         </span>
                     </a>
                     <!-- <p class="post-meta">{{ post.date | date:"%Y-%m-%d" }}</p> -->
@@ -1554,6 +1554,21 @@
 <img src="https://Wue93.github.io/img/shiwai.jpg" width="0" height="0" />
 <!-- Migrate from head to bottom, no longer block render and still work -->
 
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        tex2jax: {
+            inlineMath: [ ["$","$"], ["\\(","\\)"] ],
+            skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+            processEscapes: true
+        }
+    });
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax();
+        for (var i = 0; i < all.length; ++i)
+            all[i].SourceElement().parentNode.className += ' has-jax';
+    });
+</script>
+<script src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 </body>
 
 </html>
