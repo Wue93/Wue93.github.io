@@ -5,7 +5,7 @@ categories:
     - Work
 date: 2026-08-10 07:00:00
 tags:
-  - AI思考
+  - AI探索
   - 阅读与思考
 ---
 ![读《AI未来已来》：谁来把 AI 接住-01](01.jpg)

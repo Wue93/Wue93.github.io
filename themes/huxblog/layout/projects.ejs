@@ -86,6 +86,9 @@ layout: layout
                                             <% if(project.link) { %>
                                                 <a class="project-action-primary" href="<%= projectLink(project.link) %>"><%= project.action || "查看介绍" %></a>
                                             <% } %>
+                                            <% if(project.review_link) { %>
+                                                <a class="project-action-secondary" href="<%= projectLink(project.review_link) %>"><%= project.review_action || "阅读回顾" %></a>
+                                            <% } %>
                                             <% if(project.external) { %>
                                                 <a class="project-action-secondary" href="<%= project.external %>" target="_blank" rel="noopener">前往小报童</a>
                                             <% } %>
