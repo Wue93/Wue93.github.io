@@ -9,7 +9,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Wue&#39;s blog">
     <meta name="keyword"  content="PMM">
-    <link rel="shortcut icon" href="/img/shiwai.jpg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../../img/brand/bookmark-32.png">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="../../../../img/brand/bookmark.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../../../img/brand/home-icon-180.png">
+    <link rel="manifest" href="../../../../site.webmanifest">
+    <meta name="apple-mobile-web-app-title" content="Stay Out Space">
 
     <title>
         
@@ -29,6 +33,10 @@
 
     <!-- Pygments Highlight CSS -->
     
+<link rel="stylesheet" href="../../../../css/site-brand.css">
+
+    
+    
 <link rel="stylesheet" href="../../../../css/highlight.css">
 
 
@@ -42,91 +50,27 @@
 <!-- hack iOS CSS :active style -->
 <body ontouchstart="">
 
-    <!-- Navigation -->
-<nav class="navbar navbar-default navbar-custom navbar-fixed-top">
-    <div class="container-fluid">
-        <!-- Brand and toggle get grouped for better mobile display -->
-        <div class="navbar-header page-scroll">
-            <button type="button" class="navbar-toggle">
-                <span class="sr-only">Toggle navigation</span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-            </button>
-            <a class="navbar-brand" href="/">Stay Out Space</a>
-        </div>
-
-        <!-- Collect the nav links, forms, and other content for toggling -->
-        <!-- Known Issue, found by Hux:
-            <nav>'s height woule be hold on by its content.
-            so, when navbar scale out, the <nav> will cover tags.
-            also mask any touch event of tags, unfortunately.
-        -->
-        <div id="huxblog_navbar">
-            <div class="navbar-collapse">
-                <ul class="nav navbar-nav navbar-right">
-                    <li>
-                        <a href="/">Home</a>
-                    </li>
-
-                    
-                    
-                    <li>
-                        <a href="/tags/">TAGS</a>
-                    </li>
-                    
-                    <li>
-                        <a href="/books/">BOOKS</a>
-                    </li>
-                    
-                    <li>
-                        <a href="/projects/">PROJECTS</a>
-                    </li>
-                    
-                    <li>
-                        <a href="/archive/">Archive</a>
-                    </li>
-                    
-                    <li>
-                        <a href="/about/">About</a>
-                    </li>
-                    
-                    
-                </ul>
-            </div>
-        </div>
-        <!-- /.navbar-collapse -->
+    
+    <nav class="section-nav" aria-label="站点导航">
+  <div class="section-nav__inner">
+    <a class="section-brand" href="../../../../index.html"><img src="../../../../img/site-logo.svg" alt="" width="23" height="16">Stay Out Space</a>
+    <div class="section-nav__links">
+      
+        <a href="../../../../index.html">HOME</a>
+      
+        <a href="../../../../tags/">TAGS</a>
+      
+        <a href="../../../../books/">BOOKS</a>
+      
+        <a href="../../../../projects/">PROJECTS</a>
+      
+        <a href="../../../../archive/">ARCHIVE</a>
+      
+        <a href="../../../../about/">ABOUT</a>
+      
     </div>
-    <!-- /.container -->
+  </div>
 </nav>
-<script>
-    // Drop Bootstarp low-performance Navbar
-    // Use customize navbar with high-quality material design animation
-    // in high-perf jank-free CSS3 implementation
-    var $body   = document.body;
-    var $toggle = document.querySelector('.navbar-toggle');
-    var $navbar = document.querySelector('#huxblog_navbar');
-    var $collapse = document.querySelector('.navbar-collapse');
-
-    $toggle.addEventListener('click', handleMagic)
-    function handleMagic(e){
-        if ($navbar.className.indexOf('in') > 0) {
-        // CLOSE
-            $navbar.className = " ";
-            // wait until animation end.
-            setTimeout(function(){
-                // prevent frequently toggle
-                if($navbar.className.indexOf('in') < 0) {
-                    $collapse.style.height = "0px"
-                }
-            },400)
-        }else{
-        // OPEN
-            $collapse.style.height = "auto"
-            $navbar.className += " in";
-        }
-    }
-</script>
 
 
     <!-- Main Content -->
@@ -135,36 +79,29 @@
 <!-- <img src="https://Wue93.github.io/img/icon_wechat.png" width="0" height="0"> -->
 <!-- <img src="{{ site.baseurl }}/{% if page.header-img %}{{ page.header-img }}{% else %}{{ site.header-img }}{% endif %}" width="0" height="0"> -->
 
-<!-- Post Header -->
-<style type="text/css">
-    
-    header.intro-header{
-        background-image: url('/img/background.jpg')
-    }
-</style>
-<header class="intro-header post-hero" >
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
-                <div class="post-heading">
-                    <div class="tags">
-                        
-                          <a class="tag" href="/tags/#自我秩序" title="自我秩序">自我秩序</a>
-                        
-                          <a class="tag" href="/tags/#职业选择" title="职业选择">职业选择</a>
-                        
-                    </div>
-                    <h1>MBA 备考心路｜那些深夜伏案的日子</h1>
-                    <h2 class="subheading"></h2>
-                    <span class="meta">
-                        Posted by Ylva on
-                        2023-05-12
-                    </span>
-                </div>
-            </div>
+
+<header class="section-banner section-banner--tags section-banner--detail">
+  <div class="section-banner__inner">
+    <div class="section-banner__copy">
+      
+        <div class="entry-tags" aria-label="文章标签">
+          
+            <a href="../../../../tags/#%E8%87%AA%E6%88%91%E7%A7%A9%E5%BA%8F">自我秩序</a>
+          
+            <a href="../../../../tags/#%E8%81%8C%E4%B8%9A%E9%80%89%E6%8B%A9">职业选择</a>
+          
         </div>
+      
+      <h1>MBA 备考心路｜那些深夜伏案的日子</h1>
+      
+      
+        <div class="entry-byline">Ylva<span aria-hidden="true"> · </span><time datetime="2023-05-12T15:07:13.000Z">2023-05-12</time></div>
+      
     </div>
+    <div class="section-banner__art" aria-hidden="true"></div>
+  </div>
 </header>
+
 
 <!-- Post Content -->
 <article>
@@ -305,9 +242,9 @@
                     <h5><a href="/tags/">FEATURED TAGS</a></h5>
                     <div class="tags">
                        
-                          <a class="tag" href="/tags/#自我秩序" title="自我秩序">自我秩序</a>
+                          <a class="tag" href="../../../../tags/#%E8%87%AA%E6%88%91%E7%A7%A9%E5%BA%8F" title="自我秩序">自我秩序</a>
                         
-                          <a class="tag" href="/tags/#职业选择" title="职业选择">职业选择</a>
+                          <a class="tag" href="../../../../tags/#%E8%81%8C%E4%B8%9A%E9%80%89%E6%8B%A9" title="职业选择">职业选择</a>
                         
                     </div>
                 </section>
@@ -346,7 +283,7 @@
           placement: 'right',
           icon: '#'
         };
-        anchors.add().remove('.intro-header h1').remove('.subheading').remove('.sidebar-container h5');
+        anchors.add().remove('.section-banner h1').remove('.sidebar-container h5');
     })
 </script>
 <style>
@@ -370,7 +307,7 @@
         <div class="row">
             <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
                 <p class="copyright text-muted">
-                    Copyright &copy; Stay Out Space 2026 
+                    Copyright &copy; <a class="credit-brand" href="../../../../index.html"><span class="brand-glyph" aria-hidden="true"></span>Stay Out Space</a> 2026
                     <br>
                     Made with love by <a href="https://Wue93.github.io">Wue</a> 
                 </p>
@@ -492,21 +429,6 @@
 <img src="https://Wue93.github.io/img/shiwai.jpg" width="0" height="0" />
 <!-- Migrate from head to bottom, no longer block render and still work -->
 
-<script type="text/x-mathjax-config">
-    MathJax.Hub.Config({
-        tex2jax: {
-            inlineMath: [ ["$","$"], ["\\(","\\)"] ],
-            skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
-            processEscapes: true
-        }
-    });
-    MathJax.Hub.Queue(function() {
-        var all = MathJax.Hub.getAllJax();
-        for (var i = 0; i < all.length; ++i)
-            all[i].SourceElement().parentNode.className += ' has-jax';
-    });
-</script>
-<script src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 </body>
 
 </html>
