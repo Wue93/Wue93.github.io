@@ -1,8 +1,9 @@
 ---
 layout: archive
-title: Archive
+title: 文章归档
+navTitle: ARCHIVE
 date: 2022-01-16 19:55:12
-description: "沿着时间线，回看那些持续发生的思考与变化"
+description: "新生活是你将前往的荒野"
 header-img: "img/background.jpg"
 comments: false
 ---

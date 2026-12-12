@@ -6,44 +6,10 @@ layout: layout
 <!-- <img src="<%= config['url'] %><%= config['root'] %>img/icon_wechat.png" width="0" height="0"> -->
 <!-- <img src="{{ site.baseurl }}/{% if page.header-img %}{{ page.header-img }}{% else %}{{ site.header-img }}{% endif %}" width="0" height="0"> -->
 
-<!-- Post Header -->
-<style type="text/css">
-    <%
-    function resolveHeaderImage(image) {
-        var headerImage = image || config["header-img"];
-        if (!headerImage) return "";
-        if (/^(https?:|\/\/|\/)/.test(headerImage)) return headerImage;
-        return config.root + headerImage;
-    }
-    function postTagLink(tag) {
-        return config.root + (tag.name === '播客' ? 'projects/#projects-podcast-title' : 'tags/#' + tag.name);
-    }
-    %>
-    header.intro-header{
-        background-image: url('<%= resolveHeaderImage(page["header-img"]) %>')
-    }
-</style>
-<header class="intro-header post-hero" >
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
-                <div class="post-heading">
-                    <div class="tags">
-                        <% page.tags.forEach(function(tag){ %>
-                          <a class="tag" href="<%= postTagLink(tag) %>" title="<%= tag.name %>"><%= tag.name %></a>
-                        <% }) %>
-                    </div>
-                    <h1><%= page.title %></h1>
-                    <h2 class="subheading"><%= page.subtitle || "" %></h2>
-                    <span class="meta">
-                        Posted by <%- page.author || config.author %> on
-                        <%= page.date.format(config.date_format) %>
-                    </span>
-                </div>
-            </div>
-        </div>
-    </div>
-</header>
+<%- partial('_partial/core-banner', {
+    section: page.tags.toArray().some(tag => /阅读|书影/.test(tag.name)) ? 'books' : 'tags',
+    entry: {post: true, title: page.title, subtitle: page.subtitle}
+}) %>
 
 <!-- Post Content -->
 <article>
@@ -182,7 +148,7 @@ layout: layout
                     <h5><a href="<%= config.root %>tags/">FEATURED TAGS</a></h5>
                     <div class="tags">
                        <% page.tags.forEach(function(tag){ %>
-                          <a class="tag" href="<%= postTagLink(tag) %>" title="<%= tag.name %>"><%= tag.name %></a>
+                          <a class="tag" href="<%= post_tag_link(tag) %>" title="<%= tag.name %>"><%= tag.name %></a>
                         <% }) %>
                     </div>
                 </section>
@@ -263,7 +229,7 @@ layout: layout
           placement: 'right',
           icon: '#'
         };
-        anchors.add().remove('.intro-header h1').remove('.subheading').remove('.sidebar-container h5');
+        anchors.add().remove('.section-banner h1').remove('.sidebar-container h5');
     })
 </script>
 <style>

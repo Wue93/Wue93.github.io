@@ -2,7 +2,7 @@
 layout: "about"
 title: "About"
 date: 2021-10-28 11:24:33
-description: "技术商业世界里的知识工作者，如何重新组织自己的工作、判断和生活"
+description: "在技术与商业之间，思考工作与生活"
 header-img: "img/background.jpg"
 comments: false
 ---

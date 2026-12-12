@@ -1,0 +1,90 @@
+.brand-glyph {
+  display: inline-block;
+  width: 23px;
+  height: 16px;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: url("../img/site-logo.svg") center / contain no-repeat;
+  mask: url("../img/site-logo.svg") center / contain no-repeat;
+}
+footer .credit-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+footer .credit-brand { gap: 5px; color: inherit; }
+footer .brand-glyph { width: 18px; height: 13px; }
+
+.section-nav, .section-banner { background: #090909; color: #f5f4ef; }
+.section-nav__inner {
+  max-width: 1260px; margin: auto; padding: 0 40px; min-height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid #242424;
+}
+.section-nav a { text-decoration: none; }
+.section-brand, .section-brand:hover, .section-brand:focus {
+  display: inline-flex; align-items: center; gap: 9px;
+  color: #f5f4ef; font-size: 17px; font-weight: 750; white-space: nowrap;
+}
+.section-nav__links { display: flex; align-items: center; gap: 28px; }
+.section-nav__links a {
+  display: block; padding: 8px 0; border-bottom: 1px solid transparent;
+  color: #bcbcb7; font-size: 12px; font-weight: 700; white-space: nowrap;
+}
+.section-nav__links a:hover, .section-nav__links a:focus, .section-nav__links [aria-current] {
+  color: #f5f4ef; border-bottom-color: #c4c3b9;
+}
+.section-banner { margin-bottom: 36px; }
+.section-banner__inner {
+  background: #090909; isolation: isolate; position: relative;
+  display: flex; align-items: center; max-width: 1050px; min-height: 300px;
+  margin: auto; padding: 34px 26px;
+}
+.section-banner--home .section-banner__inner { min-height: 345px; }
+.section-banner__copy { position: relative; z-index: 1; max-width: 66%; min-width: 0; }
+.section-banner h1 { margin: 0 0 13px; color: inherit; font: 400 56px/1.2 "Banner WenKai","Kaiti SC",serif; overflow-wrap: anywhere; }
+.section-banner p { margin: 0; color: #c4c4be; font-size: 16px; line-height: 1.7; }
+.section-banner__art {
+  position: absolute; right: 24px; top: 50%; transform: translateY(-50%);
+  width: 244px; max-width: 33%; aspect-ratio: 1; pointer-events: none;
+  background: url("../img/brand/ink-sheet.jpg") var(--ink-x, 0%) var(--ink-y, 0%) / 300% 200%;
+  filter: contrast(2.4) invert(1); mix-blend-mode: screen; opacity: .36;
+}
+.section-banner--tags, .section-banner--archive { --ink-x: 50%; }
+.section-banner--books, .section-banner--about { --ink-x: 100%; }
+.section-banner--projects, .section-banner--archive, .section-banner--about { --ink-y: 100%; }
+
+@font-face {
+  font-family: "Entry WenKai"; font-weight: 400; font-display: swap;
+  src: url("../fonts/wenkai-titles.woff2") format("woff2");
+}
+/* Only request the full font when a new title needs a glyph outside the small set. */
+@font-face {
+  font-family: "Extended WenKai"; font-weight: 400; font-display: swap;
+  src: url("../fonts/wenkai-full.woff2") format("woff2");
+}
+.section-banner--detail .section-banner__copy { width: 72%; max-width: 72%; }
+.section-banner--detail .section-banner__art { max-width: 20%; opacity: .28; }
+.section-banner--detail h1 { font: 400 46px/1.34 "Entry WenKai","Extended WenKai","Kaiti SC",serif; text-wrap: balance; }
+.entry-tags { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 14px; }
+.entry-tags a { font-size: 13px; color: #c4c4be; text-decoration: underline; text-underline-offset: 4px; }
+.entry-tags a:focus, .entry-tags a:hover { color: #fff; }
+.entry-byline { margin-top: 16px; color: #aaa9a3; font-size: 14px; }
+
+@media (max-width: 750px) {
+  .section-nav__inner { display: block; padding: 14px 18px 3px; }
+  .section-brand img { width: 20px; height: auto; }
+  .section-nav__links { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 0; margin: 8px -2px 0; }
+  .section-nav__links a { padding: 7px 0; text-align: center; font-size: 10px; }
+  .section-banner { margin-bottom: 24px; }
+  .section-banner__inner, .section-banner--home .section-banner__inner { min-height: 217px; padding: 24px 18px; }
+  .section-banner__copy { max-width: 65%; }
+  .section-banner h1 { font-size: 36px; margin-bottom: 8px; }
+  .section-banner p { font-size: 13px; }
+  .section-banner__art { right: 13px; max-width: 30%; width: 140px; opacity: .42; }
+  .section-banner--detail .section-banner__inner { align-items: flex-start; padding-top: 26px; padding-bottom: 26px; }
+  .section-banner--detail h1 { font-size: 30px; }
+  .section-banner--detail .section-banner__copy { width: 100%; max-width: none; }
+  .section-banner--detail .section-banner__art { display: none; }
+  .entry-byline { font-size: 13px; margin-top: 12px; }
+}

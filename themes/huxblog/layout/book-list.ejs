@@ -21,17 +21,7 @@ layout: layout
     });
 %>
 
-<header class="intro-header inner-hero" style="background-image: url('<%= url_for('img/background.jpg') %>')">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-10 col-md-offset-1">
-                <div class="site-heading featured-list-hero">
-                    <h1><%= list.title %></h1>
-                </div>
-            </div>
-        </div>
-    </div>
-</header>
+<%- partial('_partial/core-banner', {section: 'books', entry: {title: list.title}}) %>
 
 <div class="container">
     <div class="books-with-sidebar">

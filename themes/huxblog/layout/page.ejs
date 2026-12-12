@@ -1,32 +1,11 @@
 ---
 layout: layout
 ---
-<!-- Page Header -->
-<%
-var isHomeHero = page.path === 'index.html';
-function resolveHeaderImage(image) {
-    var headerImage = image || config["header-img"];
-    if (!headerImage) return "";
-    if (/^(https?:|\/\/|\/)/.test(headerImage)) return headerImage;
-    return config.root + headerImage;
-}
-%>
-<header class="intro-header <%= isHomeHero ? 'home-hero' : 'inner-hero' %>" style="background-image: url('<%= resolveHeaderImage(page["header-img"]) %>')">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1 ">
-                <div class="site-heading">
-                    <% if(isHomeHero) { %>
-                    <img class="home-hero-logo" src="<%= config.root %>img/site-logo.svg" alt="" aria-hidden="true">
-                    <% } %>
-                    <h1><%= page.title || config.title %></h1>
-                    <!--<hr class="small">-->
-                    <span class="subheading"><%= page.description || config.subtitle || "" %></span>
-                </div>
-            </div>
-        </div>
-    </div>
-</header>
+<% const section = core_section(page.path); if (section) { %>
+<%- partial('_partial/core-banner', {section: section}) %>
+<% } else { %>
+<%- partial('_partial/core-banner', {section: 'home', entry: {title: page.title || config.title, subtitle: page.description || config.subtitle}}) %>
+<% } %>
 
 
 

@@ -18,6 +18,8 @@ experiments:
     previewAlt: 随机招待所海报，桌上摆着骰子、酒杯和唱片
     link: /bistro/
     action: 进入招待所
+    review_link: /2026/12/01/把日常策展成一份招待单/
+    review_action: 阅读创作回顾
 offline:
   - title: 波伏瓦奖学金
     date: '2026-11-08'
