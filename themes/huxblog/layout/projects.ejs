@@ -44,10 +44,15 @@ layout: layout
     }
 %>
 
-<div class="container">
-    <div class="row">
-        <div class="col-lg-10 col-lg-offset-1 col-md-10 col-md-offset-1">
-            <main class="projects-page">
+<main class="content-frame projects-page">
+                <% if (groups.length > 1) { %>
+                    <nav class="project-directory" aria-label="项目目录">
+                        <% groups.forEach(function(group, index){ %>
+                            <% if (index) { %><span aria-hidden="true">/</span><% } %>
+                            <a href="#<%= group.id %>"><%= group.type %></a>
+                        <% }); %>
+                    </nav>
+                <% } %>
                 <% groups.forEach(function(group){ %>
                     <section class="project-group" aria-labelledby="<%= group.id %>">
                         <h2 id="<%= group.id %>"><%= group.title %><span>｜<%= group.type %></span></h2>
@@ -111,10 +116,7 @@ layout: layout
                         <% } %>
                     </section>
                 <% } %>
-            </main>
-        </div>
-    </div>
-</div>
+</main>
 
 <script>
     (function () {

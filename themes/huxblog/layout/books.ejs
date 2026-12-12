@@ -40,8 +40,7 @@ layout: layout
 %>
 
 <!-- Main Content -->
-<div class="container">
-    <div class="books-with-sidebar">
+<div class="content-frame content-frame--wide content-columns">
         <main class="books-main">
             <section class="books-page">
                 <% if(bookData.preview) { %>
@@ -147,7 +146,6 @@ layout: layout
             </section>
         </main>
         <%- partial('_partial/books-sidebar') %>
-    </div>
 </div>
 <% if (recentBooks.length) { %>
     <script>

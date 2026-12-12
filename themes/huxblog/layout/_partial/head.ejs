@@ -29,6 +29,10 @@
 
     <!-- Pygments Highlight CSS -->
     <%- css('css/site-brand.css') %>
+    <%- css('css/return-nav.css') %>
+    <%- css('css/to-top.css') %>
+    <script defer src="<%= url_for('js/return-nav.js') %>"></script>
+    <script defer src="<%= url_for('js/to-top.js') %>"></script>
     <% if (core_section(page.path)) { %><%- css('css/banner-lettering.css') %><% } %>
     <%- css('css/highlight') %>
 

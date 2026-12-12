@@ -54,7 +54,7 @@ var homeAtlasProject = (homeProjectData.experiments || []).filter(function(proje
                     <%- post.subtitle || "" %>
                 </h3>
                 <div class="post-content-preview">
-                    <%- truncate(strip_html(post.content).replace(/\s+/g, ''), {length: 110, omission: '...'}) %>
+                    <%= truncate(strip_html(post.content).replace(/\s+/g, ' ').trim(), {length: 110, omission: '...'}) %>
                 </div>
             </a>
             <p class="post-meta">

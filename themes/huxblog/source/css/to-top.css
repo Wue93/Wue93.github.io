@@ -1,0 +1,38 @@
+.page-to-top {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 15;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+.page-to-top[hidden], body.modal-open .page-to-top, body:has(dialog[open]) .page-to-top { display: none; }
+.page-to-top span {
+  display: block;
+  width: 40px;
+  height: 40px;
+  background: url("../img/brand/up-stamp.svg") center / contain no-repeat;
+}
+.page-to-top:focus-visible { outline: 2px solid #526e61; outline-offset: 1px; border-radius: 5px; }
+@media (hover:hover) {
+  .page-to-top:hover span { transform: translateY(-1px) rotate(-3deg); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .page-to-top:hover span { transform: none; }
+}
+@media (forced-colors:active) {
+  .page-to-top span { display: grid; place-items: center; background: Canvas; border: 1px solid ButtonText; }
+  .page-to-top span::before { content: "↑"; color: ButtonText; font: 22px/1 sans-serif; }
+}
+@media (max-width:750px) {
+  .page-to-top { right: max(8px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); }
+  body:has(.bottom-nav) .page-to-top { bottom: calc(80px + env(safe-area-inset-bottom)); }
+}
+@media print { .page-to-top { display: none; } }

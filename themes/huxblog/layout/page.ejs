@@ -10,19 +10,15 @@ layout: layout
 
 
 <!-- Main Content -->
-<div class="container">
-    <div class="row">
+<div class="content-frame<%= config.sidebar == false ? '' : ' content-frame--wide content-columns' %>">
         <% if(config.sidebar == false) { %>
 <!-- NO SIDEBAR -->
     <!-- Post Container -->
-            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1 post-container">
+            <div class="post-container">
                 <%- page.content || body %>
             </div>
     <!-- Sidebar Container -->
-            <div class="
-                col-lg-8 col-lg-offset-2
-                col-md-10 col-md-offset-1
-                sidebar-container">
+            <div class="sidebar-container">
 
                 <%- partial('_partial/featured-tags') %>
 
@@ -42,13 +38,7 @@ layout: layout
 
 <!-- USE SIDEBAR -->
     <!-- Post Container -->
-            <div class="
-                col-lg-8 col-lg-offset-1
-                col-md-8 col-md-offset-1
-                col-sm-12
-                col-xs-12
-                post-container
-            ">
+            <div class="post-container<%= section === 'about' ? ' about-copy' : '' %>">
             
                 <%- page.content || body %>
                 <!-- 如果开启评论功能 -->
@@ -121,13 +111,7 @@ layout: layout
 
             </div>
     <!-- Sidebar Container -->
-            <div class="
-                col-lg-3 col-lg-offset-0
-                col-md-3 col-md-offset-0
-                col-sm-12
-                col-xs-12
-                sidebar-container
-            ">
+            <div class="sidebar-container">
                 <!-- Short About -->
                 <section class="sidebar-about visible-md visible-lg">
                     <h5><a href="<%= config.root %>about/">ABOUT ME</a></h5>
@@ -295,5 +279,4 @@ layout: layout
                 <% }%>
             </div>
         <%} %>
-    </div>
 </div>

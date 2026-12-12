@@ -23,8 +23,7 @@ layout: layout
 
 <%- partial('_partial/core-banner', {section: 'books', entry: {title: list.title}}) %>
 
-<div class="container">
-    <div class="books-with-sidebar">
+<div class="content-frame content-frame--wide content-columns">
         <main class="books-main">
             <div class="books-page">
                 <% if (list.note) { %>
@@ -76,5 +75,4 @@ layout: layout
             </div>
         </main>
         <%- partial('_partial/books-sidebar') %>
-    </div>
 </div>

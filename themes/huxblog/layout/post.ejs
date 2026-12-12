@@ -12,15 +12,10 @@ layout: layout
 }) %>
 
 <!-- Post Content -->
-<article>
-    <div class="container">
-        <div class="row">
+<article class="content-frame story-frame<%= page.catalog ? ' story-frame--toc' : '' %>">
 
     <!-- Post Container -->
-            <div class="
-                col-lg-8 col-lg-offset-2
-                col-md-10 col-md-offset-1
-                post-container">
+            <div class="post-container">
 
                 <%- page.content %>
 
@@ -120,7 +115,6 @@ layout: layout
     <!-- Side Catalog Container -->
         <% if (page.catalog) { %>
             <div class="
-                col-lg-2 col-lg-offset-0
                 visible-lg-block
                 sidebar-container
                 catalog-container">
@@ -136,10 +130,7 @@ layout: layout
 
     <!-- Sidebar Container -->
 
-            <div class="
-                col-lg-8 col-lg-offset-2
-                col-md-10 col-md-offset-1
-                sidebar-container">
+            <div class="sidebar-container story-end">
 
                 <!-- Featured Tags -->
                 <% if(config['featured-tags']) { %>
@@ -167,8 +158,6 @@ layout: layout
                 <% }%>
             </div>
 
-        </div>
-    </div>
 </article>
 
 <% if(config['duoshuo_username']) { %>

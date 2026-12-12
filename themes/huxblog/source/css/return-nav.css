@@ -1,0 +1,32 @@
+.return-nav.past-banner {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1000;
+  transform: translateY(-101%);
+  pointer-events: none;
+}
+.return-nav.past-banner.can-slide { transition: transform 150ms ease-out; }
+.return-nav.past-banner.is-returning,
+.return-nav.past-banner:has(:focus-visible) {
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.return-nav a:focus-visible { outline: 2px solid #e7e8db; outline-offset: -3px; }
+.book-year-section[id], .post-container :is(h2,h3,h4)[id] { scroll-margin-top: 76px; }
+@media (max-width:750px) {
+  .return-nav .section-nav__inner { padding-bottom: 0; }
+  .return-nav .section-nav__links a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+  }
+  .return-nav.past-banner.is-returning,
+  .return-nav.past-banner:has(.section-nav__links :focus-visible) {
+    transform: translateY(calc(-100% + 45px));
+  }
+  .return-nav.past-banner:has(.section-brand:focus-visible) { transform: none; }
+  .book-year-section[id], .post-container :is(h2,h3,h4)[id] { scroll-margin-top: 57px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .return-nav.past-banner.can-slide { transition: none; }
+}
