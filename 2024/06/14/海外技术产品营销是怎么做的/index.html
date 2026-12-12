@@ -29,7 +29,7 @@
 
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/css/hux-blog.css?v=20261130-1">
+    <link rel="stylesheet" href="/css/hux-blog.css?v=20261212-2">
 
     <!-- Pygments Highlight CSS -->
     
@@ -112,15 +112,10 @@
 
 
 <!-- Post Content -->
-<article>
-    <div class="container">
-        <div class="row">
+<article class="content-frame story-frame story-frame--toc">
 
     <!-- Post Container -->
-            <div class="
-                col-lg-8 col-lg-offset-2
-                col-md-10 col-md-offset-1
-                post-container">
+            <div class="post-container">
 
                 <p>前些年在创业公司的时候，工作上缺少有经验的产品营销的带领，只能自己摸索。然后在广泛阅读的过程中，我逐步意识到，国内的 B2B 产品营销方式，距离国外还有很大的差距，既不规范，也没有形成广泛共识。可能一部分大厂和外企内部有较为完整的方法论框架，但是这些咱从外部也不太能获取到。</p>
 <p>因此我决定将视野放向海外成熟市场，学习成熟的实践经验。同时尽量在有限的条件下，发挥自己的想象力，做点行之有效的事儿。</p>
@@ -205,7 +200,6 @@
     <!-- Side Catalog Container -->
         
             <div class="
-                col-lg-2 col-lg-offset-0
                 visible-lg-block
                 sidebar-container
                 catalog-container">
@@ -221,10 +215,7 @@
 
     <!-- Sidebar Container -->
 
-            <div class="
-                col-lg-8 col-lg-offset-2
-                col-md-10 col-md-offset-1
-                sidebar-container">
+            <div class="sidebar-container story-end">
 
                 <!-- Featured Tags -->
                 
@@ -245,8 +236,6 @@
                 
             </div>
 
-        </div>
-    </div>
 </article>
 
 
@@ -420,21 +409,6 @@
 <img src="https://Wue93.github.io/img/shiwai.jpg" width="0" height="0" />
 <!-- Migrate from head to bottom, no longer block render and still work -->
 
-<script type="text/x-mathjax-config">
-    MathJax.Hub.Config({
-        tex2jax: {
-            inlineMath: [ ["$","$"], ["\\(","\\)"] ],
-            skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
-            processEscapes: true
-        }
-    });
-    MathJax.Hub.Queue(function() {
-        var all = MathJax.Hub.getAllJax();
-        for (var i = 0; i < all.length; ++i)
-            all[i].SourceElement().parentNode.className += ' has-jax';
-    });
-</script>
-<script src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 </body>
 
 </html>

@@ -29,7 +29,7 @@
 
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/css/hux-blog.css?v=20261130-1">
+    <link rel="stylesheet" href="/css/hux-blog.css?v=20261212-2">
 
     <!-- Pygments Highlight CSS -->
     
@@ -114,15 +114,10 @@
 
 
 <!-- Post Content -->
-<article>
-    <div class="container">
-        <div class="row">
+<article class="content-frame story-frame story-frame--toc">
 
     <!-- Post Container -->
-            <div class="
-                col-lg-8 col-lg-offset-2
-                col-md-10 col-md-offset-1
-                post-container">
+            <div class="post-container">
 
                 <p>七月中旬，在小红书上看到一张用 Vibe Coding 做的全球城市散步地图。作者把与城市有关的书籍做成一张张书签，放置在相应的地理位置上。点进一座城市，就可以看到关于这座城市的种种阅读线索。</p>
 <p>看到这张地图时，我想起自己以前整理过的一份文档，叫《一个女孩的成长》。当时有写一本书的念头，为此积累了不少阅读笔记、文章和素材。书还停留在一个构想里，但偶尔想起什么，还是会往文档里添一点东西。</p>
@@ -236,7 +231,6 @@
     <!-- Side Catalog Container -->
         
             <div class="
-                col-lg-2 col-lg-offset-0
                 visible-lg-block
                 sidebar-container
                 catalog-container">
@@ -252,10 +246,7 @@
 
     <!-- Sidebar Container -->
 
-            <div class="
-                col-lg-8 col-lg-offset-2
-                col-md-10 col-md-offset-1
-                sidebar-container">
+            <div class="sidebar-container story-end">
 
                 <!-- Featured Tags -->
                 
@@ -278,8 +269,6 @@
                 
             </div>
 
-        </div>
-    </div>
 </article>
 
 
@@ -453,21 +442,6 @@
 <img src="https://Wue93.github.io/img/shiwai.jpg" width="0" height="0" />
 <!-- Migrate from head to bottom, no longer block render and still work -->
 
-<script type="text/x-mathjax-config">
-    MathJax.Hub.Config({
-        tex2jax: {
-            inlineMath: [ ["$","$"], ["\\(","\\)"] ],
-            skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
-            processEscapes: true
-        }
-    });
-    MathJax.Hub.Queue(function() {
-        var all = MathJax.Hub.getAllJax();
-        for (var i = 0; i < all.length; ++i)
-            all[i].SourceElement().parentNode.className += ' has-jax';
-    });
-</script>
-<script src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 </body>
 
 </html>

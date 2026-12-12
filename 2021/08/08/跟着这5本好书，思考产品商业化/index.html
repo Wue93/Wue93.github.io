@@ -29,7 +29,7 @@
 
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/css/hux-blog.css?v=20261130-1">
+    <link rel="stylesheet" href="/css/hux-blog.css?v=20261212-2">
 
     <!-- Pygments Highlight CSS -->
     
@@ -114,15 +114,10 @@
 
 
 <!-- Post Content -->
-<article>
-    <div class="container">
-        <div class="row">
+<article class="content-frame story-frame story-frame--toc">
 
     <!-- Post Container -->
-            <div class="
-                col-lg-8 col-lg-offset-2
-                col-md-10 col-md-offset-1
-                post-container">
+            <div class="post-container">
 
                 <p><div align="center"> <img src=fig1.jpg width=105% /> </div><br>在 to B 公司，产品市场经理会有两种情况，一种是在产品部门，一种是在市场部门。从本质上说，做的事情都是一样的，那就是<strong>产品商业化</strong>。但是不论在什么公司，不同部门之间或多或少都会有一些 gap，这给产品市场经理从全局上推动商业化动作都带来了一定挑战。</p>
 <p>当产品市场经理在产品部门时，优势是能够从需求调研、产品设计之始就了解产品功能的背景与目标，也能够对技术有更多直观的了解，在进行产品价值传递时，能够更快速、准确地描述产品价值与用户故事。挑战是需要紧密结合市场品牌整体策略进行产品包装与商业化动作，在与市场团队的伙伴合作时，可能会出现协同滞后或不够顺畅的问题。</p>
@@ -235,7 +230,6 @@
     <!-- Side Catalog Container -->
         
             <div class="
-                col-lg-2 col-lg-offset-0
                 visible-lg-block
                 sidebar-container
                 catalog-container">
@@ -251,10 +245,7 @@
 
     <!-- Sidebar Container -->
 
-            <div class="
-                col-lg-8 col-lg-offset-2
-                col-md-10 col-md-offset-1
-                sidebar-container">
+            <div class="sidebar-container story-end">
 
                 <!-- Featured Tags -->
                 
@@ -277,8 +268,6 @@
                 
             </div>
 
-        </div>
-    </div>
 </article>
 
 
@@ -452,21 +441,6 @@
 <img src="https://Wue93.github.io/img/shiwai.jpg" width="0" height="0" />
 <!-- Migrate from head to bottom, no longer block render and still work -->
 
-<script type="text/x-mathjax-config">
-    MathJax.Hub.Config({
-        tex2jax: {
-            inlineMath: [ ["$","$"], ["\\(","\\)"] ],
-            skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
-            processEscapes: true
-        }
-    });
-    MathJax.Hub.Queue(function() {
-        var all = MathJax.Hub.getAllJax();
-        for (var i = 0; i < all.length; ++i)
-            all[i].SourceElement().parentNode.className += ' has-jax';
-    });
-</script>
-<script src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 </body>
 
 </html>

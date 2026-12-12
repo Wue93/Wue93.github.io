@@ -29,7 +29,7 @@
 
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/css/hux-blog.css?v=20261130-1">
+    <link rel="stylesheet" href="/css/hux-blog.css?v=20261212-2">
 
     <!-- Pygments Highlight CSS -->
     
@@ -103,10 +103,24 @@
 
 
 
-<div class="container">
-    <div class="row">
-        <div class="col-lg-10 col-lg-offset-1 col-md-10 col-md-offset-1">
-            <main class="projects-page">
+<main class="content-frame projects-page">
+                
+                    <nav class="project-directory" aria-label="项目目录">
+                        
+                            
+                            <a href="#projects-offline-title">线下实践</a>
+                        
+                            <span aria-hidden="true">/</span>
+                            <a href="#projects-experiments-title">AI 作品</a>
+                        
+                            <span aria-hidden="true">/</span>
+                            <a href="#projects-products-title">小报童专栏</a>
+                        
+                            <span aria-hidden="true">/</span>
+                            <a href="#projects-podcast-title">在线播客</a>
+                        
+                    </nav>
+                
                 
                     <section class="project-group" aria-labelledby="projects-offline-title">
                         <h2 id="projects-offline-title">公共生活的尝试<span>｜线下实践</span></h2>
@@ -368,10 +382,7 @@
                         
                     </section>
                 
-            </main>
-        </div>
-    </div>
-</div>
+</main>
 
 <script>
     (function () {
@@ -488,21 +499,6 @@
 <img src="https://Wue93.github.io/img/shiwai.jpg" width="0" height="0" />
 <!-- Migrate from head to bottom, no longer block render and still work -->
 
-<script type="text/x-mathjax-config">
-    MathJax.Hub.Config({
-        tex2jax: {
-            inlineMath: [ ["$","$"], ["\\(","\\)"] ],
-            skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
-            processEscapes: true
-        }
-    });
-    MathJax.Hub.Queue(function() {
-        var all = MathJax.Hub.getAllJax();
-        for (var i = 0; i < all.length; ++i)
-            all[i].SourceElement().parentNode.className += ' has-jax';
-    });
-</script>
-<script src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 </body>
 
 </html>
