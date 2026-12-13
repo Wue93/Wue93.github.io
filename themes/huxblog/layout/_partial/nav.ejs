@@ -2,8 +2,9 @@
   <div class="section-nav__inner">
     <a class="section-brand" href="<%= url_for('/') %>"><img src="<%= url_for('img/site-logo.svg') %>" alt="" width="23" height="16"><%= config.title %></a>
     <div class="section-nav__links">
-      <% ['home','tags','books','projects','archive','about'].forEach(function(key) { %>
-        <a href="<%= url_for(key === 'home' ? '/' : key + '/') %>"<% if (key === section) { %> aria-current="page"<% } else if (key === parentSection || (key === 'archive' && parentSection === 'myarchive')) { %> aria-current="location"<% } %>><%= key.toUpperCase() %></a>
+      <% const inWriting = is_post() || ['archive', config.archive_dir, config.tag_dir, config.category_dir].includes(parentSection);
+         ['home','tags','books','projects','about'].forEach(function(key) { %>
+        <a href="<%= url_for(key === 'home' ? '/' : key + '/') %>"<% if (key === section) { %> aria-current="page"<% } else if (key === parentSection || (key === 'tags' && inWriting)) { %> aria-current="location"<% } %>><%= key === 'tags' ? 'WRITING' : key.toUpperCase() %></a>
       <% }); %>
     </div>
   </div>

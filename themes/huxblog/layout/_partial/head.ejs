@@ -28,7 +28,7 @@
     <link rel="stylesheet" href="<%= config.root || '/' %>css/hux-blog.css?v=<%= config.asset_version || '1' %>">
 
     <!-- Pygments Highlight CSS -->
-    <%- css('css/site-brand.css') %>
+    <link rel="stylesheet" href="<%= url_for('css/site-brand.css') %>?v=<%= config.asset_version %>">
     <%- css('css/return-nav.css') %>
     <%- css('css/to-top.css') %>
     <script defer src="<%= url_for('js/return-nav.js') %>"></script>

@@ -2,8 +2,8 @@
 layout: layout
 ---
 <!-- Page Header -->
-<% if (core_section(page.path) === 'archive') { %>
-<%- partial('_partial/core-banner', {section: 'archive'}) %>
+<% const isWritingArchive = core_section(page.path) === 'archive'; if (isWritingArchive) { %>
+<%- partial('_partial/core-banner', {section: 'tags', page: site.pages.findOne({path: 'tags/index.html'}) || page}) %>
 <% } else { %>
 <%- partial('_partial/core-banner', {
     section: page.tag ? 'tags' : 'archive',
@@ -13,6 +13,7 @@ layout: layout
 
 <!-- Main Content -->
 <main class="content-frame">
+            <% if (isWritingArchive) { %><%- partial('_partial/writing-views', {view: 'years'}) %><% } %>
             <% 
                 var years = {};
                 (page.posts || site.posts).sort('date').reverse().forEach(function(post){

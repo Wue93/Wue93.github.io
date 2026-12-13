@@ -1,0 +1,4 @@
+<nav class="writing-views" aria-label="写作浏览方式">
+  <a href="<%= url_for('tags/') %>"<% if (view === 'topics') { %> aria-current="page"<% } %>>按主题</a>
+  <a href="<%= url_for('archive/') %>"<% if (view === 'years') { %> aria-current="page"<% } %>>按年份</a>
+</nav>
